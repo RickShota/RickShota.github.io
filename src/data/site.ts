@@ -8,10 +8,10 @@ export const site = {
   email: 'rickrone@qq.com',
   avatar: '/images/headportrait.jpg',
   intro:
-    '3 年+ 全栈开发经验（前端为主），长期围绕物流、仓储与物资管理场景建设复杂 B 端系统；能独立完成 Vue / React / TypeScript 前端、Java / Spring Boot 接口、Redis 缓存、RabbitMQ 异步链路与 Docker 容器化部署。持续关注工业 AI 与企业 AI 应用落地，FDE 是长期发展方向。',
-  now: '在职，负责企业级产品全栈开发与工程化基建；近一年在 AI 中台项目中承担前端与部分 Spring Boot 后端开发，并持续探索工业 AI 与企业 AI 应用落地。',
+    '近 4 年全栈开发经验（前端为主），长期围绕物流、仓储与物资管理场景建设复杂 B 端系统；能独立完成 Vue / React / TypeScript 前端、Java / Spring Boot 接口、Redis 缓存、RabbitMQ 异步链路与 Docker 容器化部署。持续关注工业 AI 与企业 AI 应用落地，FDE 是长期发展方向。',
+  now: '在职，负责企业级产品全栈开发与工程化基建；目前在 AI 中台项目中承担前端与部分 Spring Boot 后端开发，并持续探索工业 AI 与企业 AI 应用落地。',
   availability: '优先寻找全职机会，也接受远程协作与项目制合作',
-  resumeUpdated: '2026.11',
+  resumeUpdated: '2026.12',
 };
 
 export const jobTargets = [
@@ -40,7 +40,7 @@ export const experience: ExperienceItem[] = [
       '主导应用级产品线全栈开发，基于 Vben Admin（Vue3 + Vite）负责数据可视化、工作流引擎、权限中心等核心模块，并承担核心后端接口研发，覆盖从原型到生产交付的完整闭环。',
       '主导团队工程化与容器化基建：定制 CLI 脚手架、统一代码规范与提交校验，搭建私有 NPM、组件库文档站与 CI/CD 流水线，推动 Docker 构建与自动化部署，保障多环境一致交付。',
       '持续演进技术栈：扩展 Vben Admin 底层模块、维护内部组件库与工具库，推动 TypeScript 与 Composition API 深度应用，落地微前端支撑多团队并行开发。',
-      '在 AI 智能化中台项目中承担前端与部分 Spring Boot 后端开发，落地 JWT + RBAC 权限体系与 RabbitMQ 异步日志链路。',
+      '在 AI 智能化中台项目中承担前端与部分 Spring Boot 后端开发，落地统一认证中心（SSO）接入、JWT + RBAC 权限体系与 RabbitMQ 异步日志链路。',
     ],
     keywords: ['全栈交付', '中后台', '工程化', '容器化'],
   },
@@ -98,7 +98,7 @@ export const capabilities: CapabilityItem[] = [
   {
     index: '03',
     title: '全栈交付与 AI 应用接入',
-    detail: '大模型 API、SSE 流式输出、上下文与用量管理；在 AI 中台承担 Spring Boot 接口、Redis 缓存与 RabbitMQ 异步链路，具备前后端容器化部署经验。',
+    detail: '大模型 API、SSE 流式输出、RAG 检索增强与降级；在 AI 中台承担 Spring Boot 接口、Redis 缓存与 RabbitMQ 异步链路，具备前后端容器化部署经验。',
     proof: 'AI 智能化中台 · 物流 AI 分析',
     href: '/projects/ai-platform/',
     linkLabel: '查看 AI 中台案例',
@@ -154,13 +154,13 @@ export const skillTiers: SkillTier[] = [
       },
       {
         name: '后端与数据',
-        items: ['Java', 'Spring Boot', 'MyBatis-Plus', 'MySQL', 'Redis', 'RabbitMQ', 'Spring Security + JWT'],
-        usage: 'AI 中台接口、认证授权、缓存与异步消息',
+        items: ['Java', 'Spring Boot', 'MyBatis-Plus', 'MySQL', 'Redis', 'RabbitMQ', 'Spring Security + JWT', 'OAuth2'],
+        usage: 'AI 中台接口、认证授权；MySQL 索引与事务、Redis 缓存与 RabbitMQ 可靠消费',
       },
       {
         name: 'AI、跨端与可视化',
-        items: ['大模型 API 集成', 'SSE 流式输出', 'uni-app', 'ECharts', '高德地图 SDK', 'Cursor / Claude / Copilot'],
-        usage: 'AI 能力接入、移动作业与数据看板',
+        items: ['大模型 API 集成', 'SSE 流式输出', 'Spring AI', 'RAG 检索与降级', 'uni-app', 'ECharts', '高德地图 SDK', 'Claude Code / Codex / Antigravity'],
+        usage: 'AI 能力接入、RAG 检索增强、移动作业与数据看板',
       },
     ],
   },
@@ -190,8 +190,8 @@ export const skillTiers: SkillTier[] = [
     groups: [
       {
         name: 'AI 应用',
-        items: ['RAG', 'Agent', 'MCP'],
-        usage: '检索增强、工具调用与协议实验',
+        items: ['Agent', 'MCP'],
+        usage: '工具调用与协议实验',
       },
       {
         name: '工业软件',
@@ -236,10 +236,10 @@ export const explorations: Exploration[] = [
     id: 'agent',
     statusKey: 'learning',
     status: '学习中',
-    title: 'Agent / MCP 与 RAG',
+    title: 'Agent / MCP 与企业 AI 工程化',
     summary:
-      '探索大模型工具调用、检索增强生成与 MCP 协议，关注企业 AI 应用中的上下文管理、权限与可追溯性。',
-    plans: ['工具调用与任务编排', '知识库检索与引用追踪', 'MCP 协议与外部工具接入'],
+      '探索大模型工具调用、任务编排与 MCP 协议，关注企业 AI 应用中的上下文管理、权限与可追溯性。',
+    plans: ['工具调用与任务编排', '知识库检索的引用追踪', 'MCP 协议与外部工具接入'],
     boundary: '关注与实验阶段，尚无生产项目。',
   },
 ];
@@ -249,7 +249,7 @@ export const industry = {
     '从 2023 年开始，我在两家企业软件服务商参与 ToB 项目，长期围绕物流、仓储与物资管理场景开发业务系统：从仓库现场的移动作业，到物资审批与 AI 分析，再到服务多条产品线的企业级平台；前端为主，也承担接口、缓存与部署等后端工作。技术之外，更重要的是理解业务角色、流程状态与系统边界。',
   tags: ['物流运输', '仓储作业', '物资管理', '审批流程', '现场作业', '数据看板'],
   stats: [
-    { value: '3 年+', label: 'ToB 企业级软件研发' },
+    { value: '近 4 年', label: 'ToB 企业级软件研发' },
     { value: '6 个', label: '企业级项目（已脱敏）' },
     { value: '3 类', label: '物流 / 仓储 / 物资场景' },
   ],
@@ -299,9 +299,10 @@ export const careerDirection = {
   horizontal: [
     { name: 'Java 后端与全栈', status: '项目中使用', statusKey: 'practice' },
     { name: '企业 AI 应用 · LLM / SSE', status: '项目中使用', statusKey: 'practice' },
+    { name: 'RAG 检索增强与降级', status: '项目中实践', statusKey: 'practice' },
     { name: 'Redis / RabbitMQ / 认证授权', status: '项目中使用', statusKey: 'practice' },
     { name: 'Docker 与容器化部署', status: '项目中使用', statusKey: 'practice' },
-    { name: 'RAG / Agent / MCP', status: '学习中', statusKey: 'learning' },
+    { name: 'Agent / MCP', status: '学习中', statusKey: 'learning' },
     { name: '工业设备数据接入', status: '学习中', statusKey: 'learning' },
     { name: '工业 AI 与 FDE', status: '学习中', statusKey: 'learning' },
     { name: '客户需求与方案设计', status: '项目中实践', statusKey: 'practice' },
@@ -317,7 +318,7 @@ export const careerDirection = {
         'Java 后端：Spring Boot 接口、MyBatis-Plus、Redis 缓存与 RabbitMQ 异步链路',
         '认证与权限：Spring Security + JWT、RBAC 与方法级鉴权',
         '云原生交付：Docker 多阶段构建、Nginx 与多环境部署',
-        'AI 能力接入：模型 API、SSE 流式输出、上下文与用量管理',
+        'AI 能力接入：模型 API、SSE 流式输出、RAG 检索增强与上下文管理',
       ],
     },
     {
@@ -325,7 +326,7 @@ export const careerDirection = {
       label: '正在学习与实践',
       tone: 'learning',
       items: [
-        'RAG / Agent / MCP：检索增强、工具调用与协议实验',
+        'Agent / MCP：工具调用与协议实验',
         '工业通信：Modbus TCP / OPC UA 基础与设备数据模拟',
         '工业 AI 设备运维助手：方案设计阶段，尚无公开代码',
         'FDE 所需能力：客户现场问题拆解、方案设计与私有化交付',

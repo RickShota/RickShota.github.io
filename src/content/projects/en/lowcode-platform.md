@@ -1,6 +1,6 @@
 ---
 name: "Unified Low-code Platform"
-period: "Apr 2025 — Sep 2025"
+period: "Aug 2025 — Dec 2025"
 role: "Front-end lead · 0 to 1"
 audience: "Business operations, implementation staff and front-end developers"
 summary: "Page building becomes a visual platform, with component contracts, drag-and-drop composition and data binding connected in one pass."
@@ -68,7 +68,7 @@ contribution:
   team:
     - "Adapted component contracts with component libraries and business teams."
     - "Worked with the back end on page publishing, permission and resource APIs."
-stack: [React 18, TypeScript, Next.js, Tailwind CSS, Ant Design, Zustand, React Query]
+stack: [React 18, TypeScript, Next.js, Tailwind CSS, Ant Design, Zustand, React Query, Docker]
 metrics: ["Thousands of components composed smoothly", "Unified multi-library integration", "Visual drag-and-drop building"]
 metricsNote: "\"Thousands of components\" and \"60fps\" describe the editor performance test scenario and target frame rate, not measurements of every page."
 media:

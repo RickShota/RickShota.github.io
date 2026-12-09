@@ -1,6 +1,6 @@
 ---
 name: AI 智能化中台
-period: 2026.01 — 2026.05
+period: 2026.08 — 至今
 role: 前端负责人 · 全栈开发
 audience: 内部智能办公、代码生成、数据分析、智能客服等业务团队
 summary: 多条业务线各接各的模型，用一层统一接入把对话、生成与 Embedding 能力收拢，业务接入不再重复造轮子。
@@ -15,8 +15,10 @@ scenario: 面向公司内部多条业务线：智能办公、代码生成、数�
 complexity: 四条业务线已有各自接入，模型类型与返回结构不同；会话、上下文、用量与异常需要统一管理，同时又不能要求业务一次性重写。中台还需要统一的认证、权限与异步统计，让管理端与 API 共用一套规则。
 systems:
   - 业务线前端应用
+  - 统一认证中心（SSO）
   - 统一模型接入层（Spring Boot）
-  - 会话与上下文存储（MySQL / Redis）
+  - 会话、上下文与知识库存储（MySQL / Redis）
+  - 知识库与 RAG 检索服务
   - 异步日志与用量（RabbitMQ）
   - 中台管理端与监控
 context: 公司内部多条业务线各自接入大模型，能力重复建设、技术栈不统一；智能办公、代码生成、数据分析、智能客服等场景都需要对话、生成与 Embedding 能力，但接入方式各不相同。前端之外，中台还需要服务端接口、认证授权、缓存与异步统计能力。
@@ -35,8 +37,10 @@ flow:
     detail: 智能办公、代码生成、数据分析、智能客服
   - name: 会话交互
     detail: 多模型对话、SSE 流式输出与历史回溯
+  - name: 知识检索
+    detail: RAG 检索增强、引用与检索降级
   - name: 服务与权限
-    detail: Spring Boot API、JWT + RBAC、Redis 缓存
+    detail: Spring Boot API、SSO / JWT + RBAC、Redis 缓存
   - name: 异步与监控
     detail: RabbitMQ 日志、Token 用量与异常监控
 decisions:
@@ -54,8 +58,12 @@ decisions:
     benefit: 在可控成本内尽量保持对话连贯，成本与体验可以按场景调节。
   - title: 认证与权限收在统一入口
     problem: 管理端与 API 调用都需要认证与权限，接口各自校验会重复实现，也容易出现遗漏。
-    choice: 用 Spring Security + JWT 做无状态认证，按 RBAC 组织角色与权限，方法级用 @PreAuthorize 鉴权。
-    benefit: 认证与权限收在一层，新增接口只需声明权限，管理端与 API 的行为保持一致。
+    choice: 接入自建统一认证中心（SSO）：业务系统按 client 注册，认证中心签发 JWT，中台作为资源服务校验 Token 并注入认证上下文；之上用 RBAC 组织角色与权限，方法级以 @PreAuthorize 鉴权。
+    benefit: 多系统统一登录，认证与权限收在一层，新增接口只需声明权限，管理端与 API 的行为保持一致。
+  - title: 检索增强也要能降级
+    problem: 知识库检索依赖 Embedding 与检索服务，链路超时或不可用时会直接阻断对话。
+    choice: 在模型调用前接入知识库检索与引用，并设计检索降级：检索失败或超时时回退为普通对话，引用信息保留、可追溯。
+    benefit: 知识库问答的可用性不被单一检索链路决定，检索异常时对话仍然可用。
   - title: 日志与用量离开主链路
     problem: 模型调用日志与 Token 统计写库频繁，同步处理会拖慢对话响应。
     choice: 用 RabbitMQ 异步收集调用日志与用量，开启手动 ACK 确认，配合 Redis 做幂等防重。
@@ -64,20 +72,23 @@ checks:
   - 新增一个模型或能力类型，业务侧是否需要改代码？
   - 流式输出与虚拟滚动同时工作时，消息是否会错位或重复渲染？
   - 多轮对话被裁剪后，关键信息是否仍能找回？
+  - 检索服务超时或不可用时，对话是否仍可用？
   - 新增接口是否只需声明权限，不需要重复写认证逻辑？
   - 消息重复投递时，Token 用量是否会重复累加？
-outcome: 一套中台支撑 4 类业务场景接入，前端沉淀出可复用的服务层与组件库，后端跑通认证、缓存与异步链路，前后端以容器化方式交付，业务接入成本明显降低。
-responsibility: 负责中台前端从 0 到 1 的架构设计与实现，并参与 Spring Boot 后端开发：会话界面、统一 AI 服务调用层、认证与权限、缓存与异步日志、容器化部署。
+outcome: 一套中台支撑 4 类业务场景接入，知识库问答具备检索增强与降级能力；前端沉淀出可复用的服务层与组件库，后端跑通认证、缓存与异步链路，前后端以容器化方式交付，业务接入成本明显降低。
+responsibility: 负责中台前端从 0 到 1 的架构设计与实现，并参与 Spring Boot 后端开发：会话界面、统一 AI 服务调用层、RAG 检索与降级、SSO 接入与权限、缓存与异步日志、容器化部署。
 contribution:
   led:
     - 中台前端从 0 到 1 的架构设计与技术选型。
     - 统一 AI 服务调用层 useAIService 的设计。
     - 会话交互、上下文管理与长列表性能方案。
+    - RAG 检索增强与检索降级方案。
     - Spring Security + JWT 认证与 RBAC 权限方案。
   owned:
     - Chat 会话界面、流式输出、Markdown / 代码高亮 / 公式渲染。
     - Spring Boot RESTful API、MyBatis-Plus 持久化与 Redis 缓存。
     - 虚拟滚动与万级消息列表优化。
+    - 统一认证中心（SSO）接入与 OAuth2 / JWT 资源服务校验。
     - RabbitMQ 异步日志、Token 用量上报、手动 ACK 与幂等防重。
     - 模型选择器、Token 统计、API 状态监控等通用组件。
     - 管理端的模型配置、权限、用量与异常监控页面。
@@ -86,7 +97,7 @@ contribution:
   team:
     - 参与大模型技术选型，与后端 / 算法侧联调模型接入与流式接口。
     - 为各业务团队提供接入支持与文档。
-stack: [Vue3, TypeScript, Spring Boot, MyBatis-Plus, MySQL, Redis, RabbitMQ, Spring Security, Docker]
+stack: [Vue3, TypeScript, Spring Boot, Spring Security, OAuth2, MyBatis-Plus, MySQL, Redis, RabbitMQ, Spring AI, Docker]
 metrics: [4 类业务场景接入, 万级消息流畅渲染, JWT + RBAC 统一认证, 前后端容器化交付]
 metricsNote: 「4 类业务场景」为接入场景数；「万级消息」为长列表性能验证口径，非生产消息总量；认证体系与容器化交付为架构事实。
 media:

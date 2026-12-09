@@ -1,6 +1,6 @@
 ---
 name: "Unified Content Management Platform"
-period: "Aug 2025 — Feb 2026"
+period: "Apr 2026 — Aug 2026"
 role: "Front-end lead · 0 to 1"
 audience: "Content editors, reviewers, site administrators and operations teams"
 summary: "Multiple content scenarios share one editing, versioning and publishing flow, with content assets managed centrally and traceably."

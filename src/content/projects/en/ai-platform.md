@@ -1,6 +1,6 @@
 ---
 name: "AI Platform"
-period: "Jan 2026 — May 2026"
+period: "Aug 2026 — Present"
 role: "Front-end lead · Full-stack"
 audience: "Internal teams for smart office, code generation, data analysis and customer support"
 summary: "Multiple business lines each wired their own models; one unified gateway brings chat, generation and embedding capabilities together so teams stop rebuilding the same integration."
@@ -15,8 +15,10 @@ scenario: "Serves several internal business lines: smart office, code generation
 complexity: "Each of the four lines already had its own integration, with different model types and response shapes. Conversations, context, usage and errors needed unified management without forcing a one-off rewrite. The platform also needed unified authentication, permissions and async statistics so the admin console and the API share one rule set."
 systems:
   - "Business-line front ends"
+  - "Unified authentication center (SSO)"
   - "Unified model gateway (Spring Boot)"
-  - "Conversation and context storage (MySQL / Redis)"
+  - "Conversation, context and knowledge storage (MySQL / Redis)"
+  - "Knowledge base and RAG retrieval service"
   - "Async logs and usage (RabbitMQ)"
   - "Admin console and monitoring"
 context: "Internal business lines integrated LLMs separately, duplicating capability with inconsistent stacks. Smart office, code generation, data analysis and customer support all needed chat, generation and embedding, but the integrations differed. Beyond the front end, the platform also needed server APIs, authentication, caching and async statistics."
@@ -35,8 +37,10 @@ flow:
     detail: "Smart office, code generation, data analysis, customer support"
   - name: "Conversation"
     detail: "Multi-model chat, SSE streaming and history"
+  - name: "Knowledge retrieval"
+    detail: "RAG retrieval, citations and graceful fallback"
   - name: "Service and access"
-    detail: "Spring Boot API, JWT + RBAC, Redis cache"
+    detail: "Spring Boot API, SSO / JWT + RBAC, Redis cache"
   - name: "Async and monitoring"
     detail: "RabbitMQ logs, token usage and error monitoring"
 decisions:
@@ -54,8 +58,12 @@ decisions:
     benefit: "Conversations stay coherent within a controlled cost, tunable per scenario."
   - title: "Authentication and permissions in one entry point"
     problem: "Both the admin console and API calls need auth and permissions; per-endpoint checks duplicate work and invite omissions."
-    choice: "Use Spring Security + JWT for stateless authentication, organize roles and permissions with RBAC, and enforce method-level access with @PreAuthorize."
-    benefit: "Auth lives in one layer; a new endpoint only declares its permission, and the console and API behave consistently."
+    choice: "Integrate with the in-house authentication center (SSO): business systems register as clients, the center issues JWTs, and the platform validates tokens as a resource service and injects the auth context; RBAC organizes roles and permissions on top, enforced per method with @PreAuthorize."
+    benefit: "One login across systems, with auth living in one layer; a new endpoint only declares its permission, and the console and API behave consistently."
+  - title: "Retrieval augmentation must degrade gracefully"
+    problem: "Knowledge-base retrieval depends on embedding and retrieval services; a timeout or outage would otherwise block the conversation."
+    choice: "Attach knowledge retrieval and citations before model calls, and design a fallback: when retrieval fails or times out, fall back to plain conversation while keeping citations traceable."
+    benefit: "Knowledge Q&A does not depend on a single retrieval path, and conversations stay available when retrieval misbehaves."
   - title: "Logging and usage leave the main path"
     problem: "Model logs and token statistics write frequently; synchronous handling slows conversation responses."
     choice: "Collect logs and usage asynchronously with RabbitMQ, enable manual ACK, and use Redis for idempotent deduplication."
@@ -64,20 +72,23 @@ checks:
   - "When a new model or capability type is added, does business code need to change?"
   - "With streaming and virtual scrolling running together, do messages misalign or render twice?"
   - "After context trimming, can key information still be recovered?"
+  - "When the retrieval service times out or is unavailable, is the conversation still usable?"
   - "Does a new endpoint only declare a permission instead of repeating auth logic?"
   - "When a message is delivered twice, is token usage double-counted?"
-outcome: "One platform serves four business scenarios; the front end has a reusable service layer and component set, the back end has authentication, caching and async pipelines, and both ends ship as containers, noticeably lowering integration cost."
-responsibility: "Own the 0-to-1 front-end architecture and implementation of the platform, and contribute to Spring Boot services: conversation UI, the unified AI service layer, authentication and permissions, caching and async logging, and containerized deployment."
+outcome: "One platform serves four business scenarios, with knowledge Q&A backed by retrieval augmentation and a graceful fallback; the front end has a reusable service layer and component set, the back end has authentication, caching and async pipelines, and both ends ship as containers, noticeably lowering integration cost."
+responsibility: "Own the 0-to-1 front-end architecture and implementation of the platform, and contribute to Spring Boot services: conversation UI, the unified AI service layer, RAG retrieval and fallback, SSO integration and permissions, caching and async logging, and containerized deployment."
 contribution:
   led:
     - "0-to-1 front-end architecture and technology choices for the platform."
     - "Design of the unified AI service layer, useAIService."
     - "Conversation interaction, context management and long-list performance."
+    - "RAG retrieval augmentation and graceful fallback."
     - "Spring Security + JWT authentication and RBAC permissions."
   owned:
     - "Chat UI, streaming output, Markdown / code highlighting / formula rendering."
     - "Spring Boot RESTful APIs, MyBatis-Plus persistence and Redis caching."
     - "Virtual scrolling and optimization for ten-thousand-message lists."
+    - "Unified authentication center (SSO) integration and OAuth2 / JWT resource-server validation."
     - "RabbitMQ async logs, token usage reporting, manual ACK and idempotent deduplication."
     - "Shared components for model selection, token statistics and API status monitoring."
     - "Admin pages for model configuration, permissions, usage and error monitoring."
@@ -86,7 +97,7 @@ contribution:
   team:
     - "Took part in LLM technology selection and worked with back-end / algorithm teams on model integration and streaming APIs."
     - "Provided integration support and documentation for business teams."
-stack: [Vue3, TypeScript, Spring Boot, MyBatis-Plus, MySQL, Redis, RabbitMQ, Spring Security, Docker]
+stack: [Vue3, TypeScript, Spring Boot, Spring Security, OAuth2, MyBatis-Plus, MySQL, Redis, RabbitMQ, Spring AI, Docker]
 metrics: ["4 business scenarios integrated", "10k+ messages rendered smoothly", "Unified JWT + RBAC auth", "Containerized full-stack delivery"]
 metricsNote: "\"4 business scenarios\" is the number of integrated scenarios; \"10k+ messages\" is the performance-validation scale for long lists, not total production messages; the auth system and containerized delivery are architectural facts."
 media:

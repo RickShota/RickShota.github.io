@@ -10,10 +10,10 @@ export const site = {
   email: 'rickrone@qq.com',
   avatar: '/images/headportrait.jpg',
   intro:
-    '3+ years of full-stack development with a front-end focus, building complex B2B systems for logistics, warehousing and materials management. Primarily Vue / React / TypeScript, with hands-on Java / Spring Boot API development, Redis caching, RabbitMQ messaging and Docker-based delivery. Currently exploring industrial AI and enterprise AI adoption; Forward Deployed Engineer is the long-term direction.',
-  now: 'Employed, leading full-stack development and engineering foundations for an enterprise product line; over the past year I have worked on both the front end and Spring Boot services of an AI platform, while continuing to explore industrial AI.',
+    'Nearly 4 years of full-stack development with a front-end focus, building complex B2B systems for logistics, warehousing and materials management. Primarily Vue / React / TypeScript, with hands-on Java / Spring Boot API development, Redis caching, RabbitMQ messaging and Docker-based delivery. Currently exploring industrial AI and enterprise AI adoption; Forward Deployed Engineer is the long-term direction.',
+  now: 'Employed, leading full-stack development and engineering foundations for an enterprise product line; I currently work on both the front end and Spring Boot services of an AI platform, while continuing to explore industrial AI.',
   availability: 'Open to full-time roles first; remote collaboration and project-based work are also possible',
-  resumeUpdated: 'Nov 2026',
+  resumeUpdated: 'Dec 2026',
 };
 
 export const jobTargets = [
@@ -34,7 +34,7 @@ export const experience: ExperienceItem[] = [
       'Lead full-stack development of an application product line: data visualization, workflow engine and permission center on Vben Admin (Vue 3 + Vite), plus core back-end APIs, from prototype to production delivery.',
       'Lead engineering and containerization foundations: a custom CLI scaffold, shared code standards and commit checks, a private NPM registry, a component documentation site and CI/CD pipelines; push Docker builds and automated deployment for consistent delivery across environments.',
       'Evolve the stack over time: extend Vben Admin internals, maintain internal component and utility libraries, apply TypeScript and Composition API in depth, and introduce micro-frontends for parallel team development.',
-      'On the AI platform project, own the front end and part of the Spring Boot back end, including JWT + RBAC authorization and a RabbitMQ-based asynchronous logging pipeline.',
+      'On the AI platform project, own the front end and part of the Spring Boot back end, including SSO integration, JWT + RBAC authorization and a RabbitMQ-based asynchronous logging pipeline.',
     ],
     keywords: ['Full-stack delivery', 'Admin systems', 'Engineering', 'Containerization'],
   },
@@ -87,7 +87,7 @@ export const capabilities: CapabilityItem[] = [
     index: '03',
     title: 'Full-stack delivery and AI integration',
     detail:
-      'LLM APIs, SSE streaming, context and usage management; Spring Boot services, Redis caching and RabbitMQ pipelines on the AI platform, with containerized delivery on both ends.',
+      'LLM APIs, SSE streaming, RAG retrieval with graceful fallback; Spring Boot services, Redis caching and RabbitMQ pipelines on the AI platform, with containerized delivery on both ends.',
     proof: 'AI platform · Logistics AI analysis',
     href: '/projects/ai-platform/',
     linkLabel: 'View the AI platform case',
@@ -132,13 +132,13 @@ export const skillTiers: SkillTier[] = [
       },
       {
         name: 'Back end & data',
-        items: ['Java', 'Spring Boot', 'MyBatis-Plus', 'MySQL', 'Redis', 'RabbitMQ', 'Spring Security + JWT'],
-        usage: 'AI platform APIs, authentication, caching and messaging',
+        items: ['Java', 'Spring Boot', 'MyBatis-Plus', 'MySQL', 'Redis', 'RabbitMQ', 'Spring Security + JWT', 'OAuth2'],
+        usage: 'AI platform APIs and auth; MySQL indexing and transactions, Redis caching and reliable RabbitMQ consumption',
       },
       {
         name: 'AI, cross-platform & visualization',
-        items: ['LLM API integration', 'SSE streaming', 'uni-app', 'ECharts', 'AMap SDK', 'Cursor / Claude / Copilot'],
-        usage: 'AI features, mobile field work and data dashboards',
+        items: ['LLM API integration', 'SSE streaming', 'Spring AI', 'RAG retrieval & fallback', 'uni-app', 'ECharts', 'AMap SDK', 'Claude Code / Codex / Antigravity'],
+        usage: 'AI features, RAG retrieval, mobile field work and data dashboards',
       },
     ],
   },
@@ -168,8 +168,8 @@ export const skillTiers: SkillTier[] = [
     groups: [
       {
         name: 'AI applications',
-        items: ['RAG', 'Agent', 'MCP'],
-        usage: 'Retrieval augmentation, tool calling and protocol experiments',
+        items: ['Agent', 'MCP'],
+        usage: 'Tool calling and protocol experiments',
       },
       {
         name: 'Industrial software',
@@ -203,10 +203,10 @@ export const explorations: Exploration[] = [
     id: 'agent',
     statusKey: 'learning',
     status: 'Learning',
-    title: 'Agent / MCP and RAG',
+    title: 'Agent / MCP and enterprise AI engineering',
     summary:
-      'Exploring LLM tool calling, retrieval-augmented generation and the MCP protocol, with attention to context management, permissions and traceability in enterprise AI applications.',
-    plans: ['Tool calling and task orchestration', 'Knowledge retrieval and citation tracking', 'MCP protocol and external tool integration'],
+      'Exploring LLM tool calling, task orchestration and the MCP protocol, with attention to context management, permissions and traceability in enterprise AI applications.',
+    plans: ['Tool calling and task orchestration', 'Citation tracking for knowledge retrieval', 'MCP protocol and external tool integration'],
     boundary: 'Research and experimentation only; no production project yet.',
   },
 ];
@@ -216,7 +216,7 @@ export const industry = {
     'Since 2023 I have worked on ToB projects at two enterprise software companies, long-term around logistics, warehousing and materials management: from mobile work on the warehouse floor to materials approval and AI analysis, and on to enterprise platforms serving multiple product lines. Front end is my main ground, but I also take on APIs, caching and deployment. Beyond technology, understanding business roles, process states and system boundaries matters most.',
   tags: ['Logistics', 'Warehouse operations', 'Materials management', 'Approval flows', 'Field work', 'Dashboards'],
   stats: [
-    { value: '3+ years', label: 'ToB enterprise software' },
+    { value: 'Nearly 4 years', label: 'ToB enterprise software' },
     { value: '6', label: 'Enterprise projects (anonymized)' },
     { value: '3', label: 'Logistics / warehousing / materials domains' },
   ],
@@ -266,9 +266,10 @@ export const careerDirection = {
   horizontal: [
     { name: 'Java back end & full stack', status: 'In projects', statusKey: 'practice' },
     { name: 'Enterprise AI · LLM / SSE', status: 'In projects', statusKey: 'practice' },
+    { name: 'RAG retrieval & fallback', status: 'Practiced', statusKey: 'practice' },
     { name: 'Redis / RabbitMQ / auth', status: 'In projects', statusKey: 'practice' },
     { name: 'Docker & containerized delivery', status: 'In projects', statusKey: 'practice' },
-    { name: 'RAG / Agent / MCP', status: 'Learning', statusKey: 'learning' },
+    { name: 'Agent / MCP', status: 'Learning', statusKey: 'learning' },
     { name: 'Industrial device integration', status: 'Learning', statusKey: 'learning' },
     { name: 'Industrial AI & FDE', status: 'Learning', statusKey: 'learning' },
     { name: 'Customer discovery & solution design', status: 'Practiced', statusKey: 'practice' },
@@ -284,7 +285,7 @@ export const careerDirection = {
         'Java back end: Spring Boot APIs, MyBatis-Plus, Redis caching and RabbitMQ pipelines',
         'Authentication and permissions: Spring Security + JWT, RBAC and method-level checks',
         'Cloud-native delivery: Docker multi-stage builds, Nginx and multi-environment deployment',
-        'AI integration: model APIs, SSE streaming, context and usage management',
+        'AI integration: model APIs, SSE streaming, RAG retrieval and context management',
       ],
     },
     {
@@ -292,7 +293,7 @@ export const careerDirection = {
       label: 'Learning and practicing',
       tone: 'learning',
       items: [
-        'RAG / Agent / MCP: retrieval augmentation, tool calling and protocol experiments',
+        'Agent / MCP: tool calling and protocol experiments',
         'Industrial communication: Modbus TCP / OPC UA basics and device data simulation',
         'Industrial AI maintenance assistant: solution design, no public code yet',
         'FDE skills: customer-site problem framing, solution design and private deployment',

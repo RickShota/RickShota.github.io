@@ -1,6 +1,6 @@
 ---
 name: 统一低代码平台
-period: 2025.04 — 2025.09
+period: 2025.08 — 2025.12
 role: 前端负责人 · 从 0 到 1
 audience: 业务运营、实施人员与前端开发
 summary: 把页面搭建做成可视化平台，组件协议、拖拽编排与数据绑定一次打通。
@@ -68,7 +68,7 @@ contribution:
   team:
     - 与各组件库、业务团队适配组件协议。
     - 与后端联调页面发布、权限与资源接口。
-stack: [React 18, TypeScript, Next.js, Tailwind CSS, Ant Design, Zustand, React Query]
+stack: [React 18, TypeScript, Next.js, Tailwind CSS, Ant Design, Zustand, React Query, Docker]
 metrics: [千级组件流畅编排, 多组件库统一接入, 可视化拖拽搭建]
 metricsNote: 「千级组件」「60fps」为编辑器性能测试场景与目标帧率，不代表所有页面实测。
 media:

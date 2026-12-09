@@ -1,6 +1,6 @@
 ---
 name: "Logistics Materials Management"
-period: "Jul 2025 — Jan 2026"
+period: "Dec 2025 — Apr 2026"
 role: "Front-end lead · Migration and intelligence"
 audience: "Materials staff, approvers, management and dashboard users"
 summary: "Migrated a legacy Vue 2 system to Vue 3 without stopping the business, then added AI analysis to turn an operations tool into an analysis platform."
@@ -51,15 +51,10 @@ decisions:
     problem: "Fixed reports only show numbers; when an anomaly appears, people still have to judge the cause and response."
     choice: "Combine time-series anomaly detection with an LLM to generate likely causes, impact scope and suggested actions, with one-click creation of a standard work order."
     benefit: "Analysis flows into the work-order loop, moving from seeing an anomaly to handling it."
-  - title: "Asynchronous requests with idempotency at the core"
-    problem: "Materials requests trigger inventory deduction; under concurrency, synchronous writes and repeated message consumption can oversell or deduct twice."
-    choice: "Decouple order creation from inventory deduction with RabbitMQ, combine Redis SETNX with a unique order index for consumer idempotency, and use optimistic locking and conditional updates to prevent overselling."
-    benefit: "The request path stays responsive under load, and retries or duplicate deliveries no longer corrupt inventory."
 checks:
   - "After migration, does each business module behave the same as the legacy system?"
   - "When the network flaps or disconnects, do SSE and WebSocket recover as expected?"
   - "Can the causes and suggestions in AI reports be traced back to the underlying data and anomaly results?"
-  - "Under concurrent requests or repeated message delivery, is inventory deducted exactly once?"
 outcome: "The system completed its stack and architecture rebuild, fixed reports became interactive AI analysis reports, and the legacy performance and maintainability problems were addressed systematically."
 responsibility: "Led the Vue 2 to Vue 3 migration and front-end architecture rewrite, and designed the AI analysis reports, hybrid real-time communication and industrial PAD adaptation."
 contribution:
@@ -72,11 +67,10 @@ contribution:
     - "SSE / WebSocket connection management, reconnection and state sync."
     - "ECharts configuration, smart chart recommendations and industrial PAD adaptation."
     - "Progressive data loading and caching for high-frequency queries."
-    - "RabbitMQ asynchronous request pipeline, Redis SETNX idempotency and optimistic-lock inventory updates."
   team:
     - "Worked with the back end on model, time-series anomaly detection and work-order APIs."
     - "Migrated and accepted modules with business teams to keep operations continuous."
-stack: [Vue3, TypeScript, Vite, Pinia, Ant Design Vue, ECharts, SSE, WebSocket, Spring Boot, RabbitMQ, Redis]
+stack: [Vue2 → Vue3, TypeScript, Vite, Pinia, Ant Design Vue, ECharts, SSE, WebSocket, AI LLM API]
 metrics: ["Full Vue 2 → Vue 3 migration", "Dual-channel real-time communication", "Usable offline on weak networks"]
 metricsNote: "The migration scope and dual-channel architecture are project facts; \"usable on weak networks\" is a field-test conclusion without quantitative records attached."
 media:
