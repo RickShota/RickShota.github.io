@@ -100,20 +100,16 @@ const label = lang === 'zh' ? '播放页面重建彩蛋' : 'Play the page rebuil
 
 <style>
   .swarm-egg {
-    position: fixed;
-    right: max(16px, env(safe-area-inset-right));
-    bottom: max(16px, env(safe-area-inset-bottom));
-    z-index: 9;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 52px;
-    height: 52px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 1px solid var(--line-strong);
     border-radius: 50%;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
+    background: var(--paper-raised);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
     cursor: pointer;
@@ -153,20 +149,6 @@ const label = lang === 'zh' ? '播放页面重建彩蛋' : 'Play the page rebuil
 
   .swarm-egg:disabled {
     cursor: wait;
-  }
-
-  @media (max-width: 767px) {
-    .swarm-egg {
-      right: max(12px, env(safe-area-inset-right));
-      bottom: max(12px, env(safe-area-inset-bottom));
-      width: 48px;
-      height: 48px;
-    }
-
-    .swarm-egg svg {
-      width: 23px;
-      height: 25px;
-    }
   }
 
   @media print {

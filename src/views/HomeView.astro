@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectBlueprint from '../components/ProjectBlueprint.astro';
+import Robot from '../components/Robot.astro';
 import Icon from '../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import { getContent } from '../data';
@@ -26,30 +27,17 @@ const copy = {
   zh: {
     description:
       '榕（RickRone）的工程作品集：近 4 年 ToB 企业级开发经验，前端为主，也写 Java 后端与 Node.js BFF。项目覆盖物流、智慧仓储、BFF 网关、AI 应用与工程化基建。',
-    portfolio: '工程作品集',
-    kicker: '榕 · ToB 全栈开发工程师',
-    heroTitle: '工业互联网，',
-    heroTitleBreak: '从界面到服务',
-    heroStop: '。',
-    heroIntro: '前端为主，也写 Java 后端。',
-    heroIntroBreak: '在物流、仓储与 AI 应用里，把业务链路接起来。',
+    status: '在职，关注新的机会',
+    role: '工业互联网全栈开发工程师',
+    heroIntro: '我是榕，专注于物流、仓储与企业 AI 应用。',
+    heroIntroBreak: '以前端为主，也写 Java 后端和 Node.js BFF。',
     viewWork: '查看项目',
     contactMe: '联系我',
-    status: '近 4 年企业级研发经验 · 在职，关注新的机会',
-    workbenchAria: '个人信息与交付链路',
-    benchHeader: '工程档案 / 001',
-    avatarAlt: '榕的二次元头像',
-    identityRole: '前端 / 全栈 / 工程化',
-    delivery: '交付链路',
     illustrative: '技术示意',
-    nodeFrontend: '前端交互',
-    nodeApi: '接口服务',
-    nodeBuild: '构建交付',
-    benchFooter: '理解业务 → 实现 → 交付',
     factEnterprise: '企业级开发',
     factEnterpriseValue: '近 4 年',
     factCases: '脱敏项目案例',
-    factLines: '组件库服务产品线',
+    factLines: '组件库覆盖产品线',
     scroll: '向下查看作品',
     projectsTitle: '项目档案',
     projectsNoteBreak: '从实际业务出发，记录方案与取舍。',
@@ -101,28 +89,15 @@ const copy = {
   en: {
     description:
       "RickRone's engineering portfolio: nearly 4 years of ToB enterprise development, front-end focused with Java back-end and Node.js BFF work. Projects across logistics, smart warehousing, BFF gateways, AI applications and engineering foundations.",
-    portfolio: 'Engineering portfolio',
-    kicker: '榕 · ToB full-stack engineer',
-    heroTitle: 'Industrial internet,',
-    heroTitleBreak: 'from interface to service',
-    heroStop: '.',
-    heroIntro: 'Front-end first, Java back end too.',
-    heroIntroBreak: 'Connecting business flows across logistics, warehousing and AI.',
+    status: 'Employed, open to new opportunities',
+    role: 'Industrial software engineer',
+    heroIntro: 'I’m Rong, a full-stack engineer working on logistics, warehousing and enterprise AI.',
+    heroIntroBreak: 'I focus on front ends and build services in Java and Node.js.',
     viewWork: 'View work',
     contactMe: 'Contact me',
-    status: 'Nearly 4 years in enterprise software · Employed, open to new opportunities',
-    workbenchAria: 'Profile and delivery path',
-    benchHeader: 'Engineering file / 001',
-    avatarAlt: "榕's illustrated avatar",
-    identityRole: 'Front-end / Full-stack / Engineering',
-    delivery: 'Delivery path',
     illustrative: 'Illustrative',
-    nodeFrontend: 'Front-end',
-    nodeApi: 'API services',
-    nodeBuild: 'Build & ship',
-    benchFooter: 'Understand → Build → Deliver',
     factEnterprise: 'Enterprise development',
-    factEnterpriseValue: 'Nearly 4 yrs',
+    factEnterpriseValue: '~4 yrs',
     factCases: 'Anonymized cases',
     factLines: 'Product lines served',
     scroll: 'Scroll to work',
@@ -176,44 +151,29 @@ const copy = {
 }[lang];
 ---
 <BaseLayout description={copy.description} lang={lang}>
-  <!-- Industrial workbench: approved grey, charcoal and signal orange.
-       Public Sans; one load entrance and the dealt word-highlight moment. -->
   <section class="hero" data-enter aria-labelledby="hero-title">
     <div class="wrap hero-inner">
-      <div class="hero-topline">
-        <span><span class="square" aria-hidden="true"></span> {copy.portfolio}</span>
-        <span class="mono">RickRone / 2026</span>
-      </div>
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="hero-kicker">{copy.kicker}</p>
-          <h1 id="hero-title">{copy.heroTitle}<br />{copy.heroTitleBreak}<span class="title-stop">{copy.heroStop}</span></h1>
+          <p class="hero-status"><span aria-hidden="true"></span>{copy.status}</p>
+          <h1 id="hero-title" data-enter-whole>
+            <span class="signature">{site.nameEn}<span aria-hidden="true"></span></span>
+            <span class="role">{copy.role}</span>
+          </h1>
           <p class="hero-intro">{copy.heroIntro}<br />{copy.heroIntroBreak}</p>
           <div class="hero-actions">
-            <a class="btn btn--primary" href="#projects">{copy.viewWork} <span aria-hidden="true"><Icon name="arrow-up-right" /></span></a>
+            <a class="btn btn--primary" href="#projects">{copy.viewWork} <span aria-hidden="true"><Icon name="arrow-down" /></span></a>
             <a class="btn btn--secondary" href={localePath(lang, '/contact/')}>{copy.contactMe} <span aria-hidden="true"><Icon name="envelope" /></span></a>
           </div>
-          <p class="hero-status"><span class="square" aria-hidden="true"></span> {copy.status}</p>
         </div>
-        <aside class="workbench" data-enter-media aria-label={copy.workbenchAria}>
-          <div class="bench-header"><span class="mono">{copy.benchHeader}</span><span class="bench-cross" aria-hidden="true">+</span></div>
-          <div class="identity">
-            <div class="portrait"><img src={site.avatar} alt={copy.avatarAlt} width="112" height="112" loading="eager" fetchpriority="high" /></div>
-            <div class="identity-copy"><span class="mono">Developer</span><p>{site.name}<span>{site.nameEn}</span></p><span class="identity-role">{copy.identityRole}</span></div>
-          </div>
-          <div class="delivery">
-            <div class="delivery-head"><span>{copy.delivery}</span><span>{copy.illustrative}</span></div>
-            <ol class="delivery-nodes">
-              <li><span class="node-index">01</span><div><b>{copy.nodeFrontend}</b><span>Vue / React / TypeScript</span></div><span class="node-plus" aria-hidden="true">+</span></li>
-              <li><span class="node-index">02</span><div><b>{copy.nodeApi}</b><span>Spring Boot / BFF / Redis</span></div><span class="node-plus" aria-hidden="true">+</span></li>
-              <li><span class="node-index">03</span><div><b>{copy.nodeBuild}</b><span>Docker / Nginx / CI/CD</span></div><span class="node-plus" aria-hidden="true"><Icon name="arrow-up-right" /></span></li>
-            </ol>
-          </div>
-          <div class="bench-footer"><span>{copy.benchFooter}</span><span class="registration" aria-hidden="true"></span></div>
-        </aside>
+        <Robot lang={lang} />
       </div>
       <div class="hero-foot">
-        <dl class="hero-facts"><div><dt>{copy.factEnterprise}</dt><dd>{copy.factEnterpriseValue}</dd></div><div><dt>{copy.factCases}</dt><dd>{String(projects.length).padStart(2, '0')}</dd></div><div><dt>{copy.factLines}</dt><dd>10+</dd></div></dl>
+        <dl class="hero-facts">
+          <div><dt>{copy.factEnterprise}</dt><dd>{copy.factEnterpriseValue}</dd></div>
+          <div><dt>{copy.factCases}</dt><dd>{String(projects.length).padStart(2, '0')}</dd></div>
+          <div><dt>{copy.factLines}</dt><dd>10<span>+</span></dd></div>
+        </dl>
         <a class="scroll-cue" href="#projects">{copy.scroll} <span aria-hidden="true"><Icon name="arrow-down" /></span></a>
       </div>
     </div>
@@ -221,7 +181,7 @@ const copy = {
 
   <section id="projects" class="work-section" aria-labelledby="projects-title">
     <div class="wrap section-inner">
-      <div class="section-head"><div><p class="section-index">01 / Selected work</p><h2 id="projects-title">{copy.projectsTitle}<span class="signal-dot" aria-hidden="true"></span></h2></div><p class="section-note">{projects.length}{lang === 'zh' ? ' 个公司项目，已脱敏。' : ' company projects, anonymized.'}<br />{copy.projectsNoteBreak}</p></div>
+      <div class="section-head"><div><p class="section-index">01 / Selected work</p><h2 id="projects-title">{copy.projectsTitle}</h2></div><p class="section-note">{projects.length}{lang === 'zh' ? ' 个公司项目，已脱敏。' : ' company projects, anonymized.'}<br />{copy.projectsNoteBreak}</p></div>
       <div class="filters" role="group" aria-label={copy.filterAria}>
         {copy.categories.map((category) => <button type="button" class:list={['filter', { 'is-active': category.key === 'all' }]} data-filter={category.key} aria-pressed={category.key === 'all' ? 'true' : 'false'}>{category.label}<span>{category.key === 'all' ? projects.length : projects.filter((project) => project.data.category === category.key).length}</span></button>)}
       </div>
@@ -229,7 +189,7 @@ const copy = {
         {featured.map((project, index) => (
           <a class="project-card card" href={localePath(lang, `/projects/${projectSlug(project.id)}/`)} data-category={project.data.category}>
             <div class="project-cover"><div class="cover-head"><span class="mono">P / {String(index + 1).padStart(2, '0')}</span><span>{copy.illustrative}</span></div><ProjectBlueprint kind={projectSlug(project.id)} lang={lang} /></div>
-            <div class="project-copy"><p class="project-period">{project.data.period}</p><h3>{project.data.name}</h3><p class="project-summary">{copy.summaries[projectSlug(project.id)]}</p><div class="project-foot"><span>{project.data.role}</span><span class="project-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span></div></div>
+            <div class="project-copy"><div class="project-meta"><p class="project-period">{project.data.period}</p><span class="project-tag">{copy.categories.find((category) => category.key === project.data.category)?.label}</span></div><h3>{project.data.name}</h3><p class="project-summary">{copy.summaries[projectSlug(project.id)]}</p><div class="project-foot"><span>{project.data.role}</span><span class="project-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span></div></div>
           </a>
         ))}
       </div>
@@ -305,71 +265,136 @@ const copy = {
 
 <style>
   .mono, .section-index { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0.025em; }
-  .square { display: inline-block; width: 8px; height: 8px; flex: none; background: var(--signal); }
-  .hero { min-height: 100svh; }
-  .hero-inner { display: flex; min-height: 100svh; flex-direction: column; justify-content: space-between; padding-block: calc(var(--nav) + 32px) 32px; }
-  .hero-topline { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
-  .hero-topline > span:first-child { display: flex; align-items: center; gap: 12px; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: start; padding-block: 40px; }
-  .hero-kicker { margin-bottom: 24px; font-size: 15px; font-weight: 500; }
-  .hero h1 { font-size: clamp(48px, 5.1vw, 74px); font-weight: 760; line-height: 1.18; letter-spacing: -0.06em; text-wrap: initial; }
-  .title-stop { color: var(--accent); }
-  .hero-intro { margin-top: 28px; font-size: 17px; line-height: 1.8; }
-  .hero-actions { display: flex; gap: 12px; margin-top: 32px; }
-  .hero-status { display: flex; gap: 8px; align-items: center; margin-top: 24px; color: var(--muted); font-size: 13px; }
-  .hero-status .square { width: 6px; height: 6px; }
-  .workbench { border: 1px solid var(--line-strong); background: var(--paper-raised); box-shadow: var(--surface-shadow); }
-  .bench-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-  .bench-cross { color: var(--accent); font-size: 20px; line-height: 1; }
-  .identity { display: flex; gap: 24px; align-items: center; padding: 24px; }
-  .portrait { flex: none; width: 104px; height: 104px; overflow: hidden; border: 1px solid var(--line-strong); }
-  .portrait img { width: 100%; height: 100%; object-fit: cover; }
-  .identity-copy > .mono { color: var(--muted); font-size: 13px; }
-  .identity-copy p { display: flex; align-items: baseline; gap: 12px; margin-top: 4px; font-size: 32px; font-weight: 700; }
-  .identity-copy p span { font-size: 17px; letter-spacing: -0.04em; }
-  .identity-role { font-size: var(--text-note); color: var(--muted); line-height: 1.65; }
-  .delivery { padding: 0 24px 24px; }
-  .delivery-head { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 13px; color: var(--muted); }
-  .delivery-nodes { margin: 0; padding: 0; list-style: none; }
-  .delivery-nodes li { position: relative; display: flex; align-items: center; gap: 16px; padding-block: 12px; border-top: 1px solid var(--line); }
-  .node-index { font-family: var(--font-mono); color: var(--accent); font-size: 13px; }
-  .delivery-nodes b { display: block; font-size: 15px; font-weight: 600; }
-  .delivery-nodes div > span { display: block; margin-top: 4px; color: var(--muted); font-size: var(--text-note); line-height: 1.6; }
-  .node-plus { margin-left: auto; color: var(--accent); }
-  .bench-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
-  .registration { display: block; width: 44px; height: 16px; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px, currentColor 5px 6px, transparent 6px 9px); opacity: .5; }
-  .hero-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 24px; border-top: 1px solid var(--line-strong); }
-  .hero-facts { display: flex; gap: 64px; margin: 0; }
-  .hero-facts > div { display: flex; flex-direction: column-reverse; gap: 4px; }
-  .hero-facts dt { font-size: 13px; color: var(--muted); }
-  .hero-facts dd { margin: 0; font-size: 28px; font-weight: 650; letter-spacing: -.05em; line-height: 1.2; }
-  .scroll-cue { display: flex; gap: 32px; align-items: center; min-height: 44px; color: var(--muted); font-size: 13px; }
-  .scroll-cue span { color: var(--ink); font-size: 24px; }
+  .hero {
+    position: relative;
+    background-image: var(--grid);
+    background-position: center;
+    background-size: 48px 48px;
+  }
+  .hero-inner {
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+    padding-top: var(--nav);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+    align-items: center;
+    flex: 1;
+    padding-block: 32px;
+  }
+  .hero-copy { padding-block: 12px; }
+  .hero-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 550;
+  }
+  .hero-status span {
+    width: 9px;
+    height: 9px;
+    margin-left: 4px;
+    background: #15a367;
+    box-shadow: 0 0 0 4px rgb(28 181 109 / 15%);
+    border-radius: 50%;
+  }
+  .signature {
+    display: block;
+    margin: 20px 0 18px -.045em;
+    font-size: clamp(68px, 9.1vw, 130px);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -.055em;
+    white-space: nowrap;
+  }
+  .signature span {
+    display: inline-block;
+    width: .145em;
+    height: .145em;
+    margin-left: .075em;
+    background: var(--signal);
+  }
+  .role {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    font-size: clamp(22px, 2.55vw, 36px);
+    line-height: 1.3;
+    letter-spacing: -.04em;
+  }
+  .role::before, .section-index::before {
+    content: '';
+    flex: none;
+    width: .88em;
+    height: .77em;
+    margin-left: .15em;
+    transform: skewX(-21deg);
+    background: repeating-linear-gradient(90deg, var(--signal) 0 24%, transparent 24% 38%);
+  }
+  .hero-intro { margin-top: 24px; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.9; color: var(--ink-secondary); }
+  .hero-actions { display: flex; gap: 16px; margin-top: 34px; }
+  .hero-actions .btn { min-height: 54px; gap: 34px; font-size: 16px; }
+  .hero-actions .btn span { font-size: 19px; line-height: 1; }
+  .hero-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding-block: clamp(24px, 4vh, 46px);
+    border-top: 1px solid var(--line-strong);
+    position: relative;
+  }
+  .hero-foot::before, .hero-foot::after {
+    content: '';
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    top: -7px;
+    background: linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat,
+                linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+  }
+  .hero-foot::before { left: -6px; }
+  .hero-foot::after { right: -6px; }
+  .hero-facts { display: flex; margin: 0; }
+  .hero-facts > div { display: flex; flex-direction: column-reverse; gap: 6px; padding-right: clamp(32px, 6vw, 96px); }
+  .hero-facts > div + div { border-left: 1px solid var(--line-strong); padding-left: clamp(32px, 6vw, 96px); }
+  .hero-facts dt { font-size: 14px; color: var(--muted); }
+  .hero-facts dd { margin: 0; font-size: clamp(26px, 2.8vw, 40px); font-weight: 800; letter-spacing: -.055em; line-height: 1.12; }
+  .hero-facts > div:last-child { padding-right: 0; }
+  .hero-facts dd span { color: var(--signal); }
+  .scroll-cue { display: flex; gap: 18px; align-items: center; min-height: 44px; color: var(--muted); font-size: 14px; }
+  .scroll-cue span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); color: var(--ink); font-size: 20px; transition: background-color .2s; }
+  .scroll-cue:is(:hover, :focus-visible) span { background: var(--signal); color: #151819; }
   .section-inner { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding-block: 80px 64px; }
   .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px; }
-  .section-index { margin-bottom: 12px; font-size: 13px; color: var(--muted); }
+  .section-index { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 13px; text-transform: uppercase; color: var(--muted); }
+  .section-index::before { font-size: 18px; }
   .section-head h2 { font-size: var(--t-h2); letter-spacing: -.05em; }
-  .signal-dot { display: inline-block; width: 10px; height: 10px; margin-left: 12px; background: var(--signal); }
   .section-note { font-size: 14px; color: var(--muted); line-height: 1.7; }
   .work-section { background: var(--paper-section); }
   .work-section .section-inner { padding-block: 72px 24px; }
   .work-section.is-filtered .section-inner { min-height: auto; }
   .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-  .filter { display: inline-flex; gap: 12px; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 2px; font-size: var(--text-note); font-weight: 600; transition: background-color 150ms, border-color 150ms, color 150ms; }
+  .filter { display: inline-flex; gap: 12px; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: 2px; color: var(--ink-secondary); font-size: var(--text-note); font-weight: 600; transition: background-color 150ms, border-color 150ms, color 150ms, transform 150ms; }
   .filter span { min-width: 1.5em; padding-left: 10px; border-left: 1px solid var(--line); font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-meta); }
-  .filter:is(:hover, :focus-visible) { border-color: var(--accent-line); color: var(--accent); background: var(--accent-soft); }
-  .filter.is-active { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent); }
-  .filter.is-active span { border-color: var(--accent-line); }
+  .filter:is(:hover, :focus-visible):not(.is-active) { border-color: var(--signal); color: var(--accent); background: var(--accent-soft); }
+  .filter.is-active { border-color: var(--signal); background: var(--signal); color: #191d20; }
+  .filter.is-active span { border-color: rgba(25, 29, 32, .35); }
   .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-  .project-card { position: relative; display: flex; min-width: 0; flex-direction: column; border: 1px solid var(--line); border-radius: 2px; background: var(--paper-raised); box-shadow: var(--surface-shadow); }
+  .project-card { position: relative; display: flex; min-width: 0; flex-direction: column; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper-raised); box-shadow: var(--surface-shadow); }
   .project-card::before { content: ''; position: absolute; top: -1px; left: 20px; width: 32px; height: 2px; background: var(--signal); opacity: 0; transition: opacity 150ms; }
   .project-card:focus-visible { border-color: var(--accent-line); }
   .project-card:focus-visible::before { opacity: 1; }
   @media (prefers-reduced-motion: no-preference) {
     .project-card:focus-visible { transform: translateY(-2px); }
   }
-  .project-cover { padding: 16px 20px 4px; background: var(--paper-inset); border-bottom: 1px solid var(--line); }
+  .project-cover { --ink: #f0f2ed; --muted: #b8c0c0; --paper-raised: #242b2e; --line: rgba(240, 242, 237, .15); --line-strong: rgba(240, 242, 237, .3); --accent: #ff946d; --accent-line: #b16b4e; --accent-soft: #392b24; min-height: 204px; padding: 16px 20px 4px; border-bottom: 1px solid rgba(240, 242, 237, .18); background-color: #1d2326; background-image: linear-gradient(rgba(240, 242, 237, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(240, 242, 237, .035) 1px, transparent 1px); background-size: 28px 28px; }
+  .project-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
   .cover-head { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--muted); }
+  .project-tag { display: inline-flex; min-height: 28px; align-items: center; gap: 7px; padding: 2px 8px; border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+  .project-tag::before { width: 5px; height: 5px; background: var(--signal); content: ''; }
   .project-copy { flex: 1; display: flex; flex-direction: column; padding: 16px; }
   .project-period { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-meta); color: var(--muted); }
   .project-copy h3 { margin-top: 8px; font-size: 22px; letter-spacing: -.04em; line-height: 1.4; }
@@ -381,7 +406,7 @@ const copy = {
     a:hover .project-arrow { transform: translate(2px, -2px); }
     .project-card:hover::before { opacity: 1; }
   }
-  .archive { margin-top: 20px; }
+  .archive { margin-top: 20px; border-top: 1px solid var(--line-strong); }
   .archive-row { display: grid; grid-template-columns: 24px minmax(200px, 1.2fr) minmax(200px, 1fr) 100px 24px; gap: 16px; align-items: center; min-height: 56px; padding-block: 12px; border-bottom: 1px solid var(--line); transition: color 150ms, background-color 150ms; }
   .archive-row:is(:hover, :focus-visible) { color: var(--accent); background: var(--accent-soft); }
   .archive-num, .archive-year { color: var(--muted); font-size: 13px; }
@@ -389,8 +414,9 @@ const copy = {
   .archive-summary { color: var(--muted); font-size: 14px; }
   .archive-num, .archive-year, .archive-summary, .archive-row .project-arrow { line-height: 26px; }
   .project-boundary { margin-top: 16px; max-width: 72ch; color: var(--ink-secondary); font-size: var(--text-note); line-height: 1.75; }
-  .engineering { --paper: #191d20; --bg: #191d20; --ink: #f0f2ed; --muted: #b5bdbe; --accent: #ff946d; --line: rgba(240,242,237,.2); --line-strong: rgba(240,242,237,.4); background: var(--paper); color: var(--ink); }
-  .engineering-statement { margin-bottom: 40px; font-weight: 650; line-height: 1.35; }
+  .engineering { --paper: #191d20; --bg: #191d20; --ink: #f0f2ed; --muted: #b5bdbe; --accent: #ff946d; --line: rgba(240,242,237,.2); --line-strong: rgba(240,242,237,.4); border-top: 4px solid var(--signal); background: var(--paper); color: var(--ink); }
+  .engineering-statement strong { color: var(--signal); }
+  .engineering-statement { font-size: var(--t-h2); margin-bottom: 40px; font-weight: 650; line-height: 1.35; }
   .capability-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; }
   .capability { display: flex; gap: 20px; padding-block: 24px; border-top: 1px solid var(--line); }
   .capability-index { padding-top: 4px; color: var(--accent); font-size: 13px; }
@@ -414,18 +440,20 @@ const copy = {
   .job-company { margin-top: 8px; font-size: 14px; color: var(--muted); }
   .job-summary { margin-top: 16px; font-size: 16px; line-height: 1.75; }
   .job-tags { display: flex; gap: 8px 16px; flex-wrap: wrap; list-style: none; padding: 0; margin: 16px 0 0; color: var(--muted); font-size: 13px; }
-  .job-tags li::before { content: '/'; margin-right: 8px; color: var(--accent); }
+  .job-tags li { display: inline-flex; min-height: 30px; align-items: center; gap: 8px; padding: 3px 9px; border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 88%, var(--signal)); }
+  .job-tags li::before { width: 5px; height: 5px; flex: none; background: var(--signal); content: ''; }
   .education { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 20px; border-top: 1px solid var(--line-strong); font-size: 14px; }
   .education > span { font-size: 13px; color: var(--muted); }
   .education > span:last-child { display: block; width: 100%; }
-  .lab-panel { display: flex; flex-direction: column; padding: 32px; background: var(--paper-raised); border: 1px solid var(--line); box-shadow: var(--surface-shadow); }
+  .experience-section { background: var(--paper); }
+  .lab-panel { display: flex; flex-direction: column; padding: 32px; background: var(--paper-raised) var(--grid) center / 32px 32px; border: 1px solid var(--line); box-shadow: var(--surface-shadow); }
   .lab-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 13px; }
   .lab-mark { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--signal); color: #191d20; font-size: 28px; }
   .lab-panel h3 { margin-top: 32px; font-size: 40px; letter-spacing: -.05em; line-height: 1.25; }
   .lab-intro { margin-top: 24px; font-size: 16px; line-height: 1.75; }
   .lab-items { margin-top: 32px; }
   .lab-item { display: flex; align-items: baseline; gap: 12px; padding-block: 16px; border-top: 1px solid var(--line); }
-  .lab-status { flex: none; color: var(--accent); font-size: var(--text-note); }
+  .lab-status { flex: none; padding-left: 9px; border-left: 2px solid var(--signal); color: var(--accent); font-size: var(--text-note); }
   .lab-item p { font-size: 15px; }
   .lab-boundary { margin-top: 20px; font-size: var(--text-note); line-height: 1.75; color: var(--ink-secondary); }
   .lab-link { display: flex; justify-content: space-between; align-items: center; min-height: 48px; margin-top: auto; padding-top: 24px; font-size: 15px; font-weight: 600; }
@@ -434,14 +462,6 @@ const copy = {
   .lab-link:focus-visible span { transform: translate(2px, -2px); }
   @media (hover: hover) and (pointer: fine) {
     .lab-link:hover span { transform: translate(2px, -2px); }
-  }
-  @media (min-width: 1024px) and (max-height: 800px) {
-    .hero-inner { padding-block: calc(var(--nav) + 24px) 24px; }
-    .hero-grid { padding-block: 24px; }
-    .hero-kicker { margin-bottom: 16px; }
-    .hero-intro { margin-top: 20px; }
-    .hero-actions { margin-top: 24px; }
-    .hero-status { margin-top: 16px; }
   }
   @media (min-width: 768px) {
     .work-section.is-filtered .featured-grid { grid-template-columns: minmax(0, 1fr); }
@@ -452,17 +472,11 @@ const copy = {
     .work-section.is-filtered .project-foot { margin-top: 8px; }
   }
   @media (min-width: 1024px) {
-    .hero-grid, .experience-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
-    .hero-copy, .experience-list { grid-column: span 7; }
-    .workbench, .lab-panel { grid-column: span 5; }
+    .experience-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+    .experience-list { grid-column: span 7; }
+    .lab-panel { grid-column: span 5; }
   }
   @media (max-width: 1199px) {
-    .hero h1 { font-size: clamp(44px, 5.2vw, 64px); }
-    .identity { gap: 16px; padding: 20px; }
-    .portrait { width: 80px; height: 80px; }
-    .identity-copy p { flex-wrap: wrap; gap: 0 8px; }
-    .delivery { padding-inline: 20px; }
-    .delivery-nodes div > span { font-size: 13px; }
     .featured-grid { gap: 16px; }
     .project-copy { padding: 16px; }
     .project-copy h3 { font-size: 20px; }
@@ -472,17 +486,11 @@ const copy = {
     .lab-panel { padding: 24px; }
   }
   @media (min-width: 768px) and (max-width: 1023px) {
-    .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
-    .hero h1 { font-size: 43px; }
-    .hero-intro { font-size: 16px; }
-    .hero-actions { flex-direction: column; align-items: flex-start; gap: 8px; }
-    .hero-actions .btn { width: 100%; }
-    .hero-status { align-items: flex-start; line-height: 1.7; }
-    .hero-status .square { margin-top: 8px; }
-    .identity-copy p { font-size: 28px; }
-    .identity-copy p span { font-size: 15px; }
-    .delivery-nodes li { gap: 12px; }
-    .delivery-nodes div > span { font-size: 13px; }
+    .hero-actions .btn { gap: 14px; padding-inline: 16px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .hero-facts > div { padding-right: 22px; }
+    .hero-facts > div + div { padding-left: 22px; }
+    .scroll-cue { gap: 10px; }
     .featured-grid { grid-template-columns: 1fr; }
     .project-card { display: grid; grid-template-columns: 1fr 1fr; }
     .project-card .project-cover { display: flex; flex-direction: column; justify-content: center; border-bottom: 0; border-right: 1px solid var(--line); }
@@ -502,33 +510,19 @@ const copy = {
     .stack-strip a { margin-left: 0; }
   }
   @media (max-width: 767px) {
-    .hero-inner { padding-block: calc(var(--nav) + 24px) 24px; }
-    .hero-grid { grid-template-columns: 1fr; gap: 28px; padding-block: 28px 24px; }
-    .hero-topline { font-size: 13px; }
-    .hero-kicker { margin-bottom: 16px; font-size: 14px; }
-    .hero h1 { font-size: clamp(36px, 9.7vw, 60px); line-height: 1.18; }
-    .hero-intro { margin-top: 20px; font-size: 15px; line-height: 1.8; }
-    .hero-actions { margin-top: 24px; gap: 12px; }
-    .hero-actions .btn { flex: 1; gap: 16px; padding-inline: 16px; }
-    .hero-status { margin-top: 16px; font-size: 13px; }
-    .bench-header, .bench-footer { display: none; }
-    .identity { gap: 16px; padding: 16px; }
-    .portrait { width: 64px; height: 64px; }
-    .identity-copy p { margin-top: 0; font-size: 24px; line-height: 1.5; }
-    .identity-copy > .mono { display: none; }
-    .identity-copy p span { font-size: 17px; }
-    .delivery { padding: 0 16px 16px; }
-    .delivery-head { margin-bottom: 12px; font-size: 13px; }
-    .delivery-nodes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .delivery-nodes li { display: block; padding: 12px 8px 0; border-top-color: var(--line-strong); border-left: 1px solid var(--line); }
-    .delivery-nodes li:first-child { padding-left: 0; border-left: 0; }
-    .node-index { display: inline-block; margin-bottom: 4px; font-size: 13px; }
-    .delivery-nodes b { font-size: 13px; }
-    .delivery-nodes div > span, .node-plus { display: none; }
-    .hero-foot { padding-top: 16px; align-items: center; }
-    .hero-facts { width: 100%; justify-content: space-between; gap: 16px; }
-    .hero-facts dt { font-size: 13px; }
-    .hero-facts dd { font-size: 23px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); align-content: space-evenly; gap: 6px; padding-block: 26px 0; }
+    .hero-copy { padding: 0; }
+    .hero-status { font-size: 13px; }
+    .signature { font-size: clamp(48px, 18.6vw, 94px); margin-block: 12px; }
+    .role { font-size: clamp(19px, 5.55vw, 28px); }
+    .hero-intro { margin-top: 16px; font-size: 15px; line-height: 1.75; }
+    .hero-actions { margin-top: 20px; gap: 12px; }
+    .hero-actions .btn { min-height: 48px; flex: 1; gap: 16px; padding-inline: 8px; font-size: 15px; }
+    .hero-foot { padding: 20px 0; }
+    .hero-facts { width: 100%; justify-content: space-between; gap: 10px; }
+    .hero-facts > div, .hero-facts > div + div { flex: 0 1 auto; gap: 4px; padding: 0; border: 0; }
+    .hero-facts dt { font-size: 12px; line-height: 1.55; }
+    .hero-facts dd { font-size: 24px; }
     .scroll-cue { display: none; }
     .section-inner, .work-section .section-inner { min-height: auto; padding-block: 64px; }
     .section-head { align-items: flex-start; margin-bottom: 24px; }
@@ -565,6 +559,13 @@ const copy = {
     .lab-intro { margin-top: 20px; }
     .lab-items { margin-top: 24px; }
     .lab-link { margin-top: 24px; }
+  }
+  @media (max-width: 359px) {
+    .hero-intro { font-size: 14px; }
+    .hero-facts { gap: 8px; }
+    .hero-facts dt { font-size: 12px; }
+    .hero-facts dd { font-size: 21px; }
+    .project-copy { padding: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .project-arrow { transition: none; }

@@ -125,8 +125,11 @@ const copy = {
 <BaseLayout title={copy.title} description={copy.description} lang={lang}>
   <article class="about wrap">
     <header class="about-head">
-      <h1>{copy.heading}</h1>
-      <p class="about-lead">{copy.lead}</p>
+      <img src={site.avatar} alt="" width="104" height="104" />
+      <div>
+        <h1>{copy.heading}</h1>
+        <p class="about-lead">{copy.lead}</p>
+      </div>
     </header>
 
     <div class="about-intro">
@@ -295,7 +298,17 @@ const copy = {
   }
 
   .about-head {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 32px);
     margin-bottom: 2.5rem;
+  }
+
+  .about-head img {
+    width: clamp(76px, 16vw, 104px);
+    border-radius: 6px;
+    border: 2px solid var(--ink);
+    box-shadow: 5px 5px var(--signal);
   }
 
   .about-head h1 {

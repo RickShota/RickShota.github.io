@@ -54,7 +54,7 @@ const copy = {
   <section class="contact-page" aria-labelledby="contact-title">
     <div class="wrap contact-layout">
       <div class="contact-copy">
-        <p class="contact-kicker"><span aria-hidden="true"></span>{copy.kicker}</p>
+        <p class="contact-kicker">{copy.kicker}</p>
         <h1 id="contact-title">{copy.heading}<br /><span>{copy.headingBreak}</span></h1>
         <p class="contact-intro">{copy.lead}</p>
         <div class="contact-actions">
@@ -94,7 +94,6 @@ const copy = {
   .contact-layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(48px, 6vw, 88px); }
   .contact-copy { min-width: 0; }
   .contact-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; color: var(--muted); font-family: var(--font-mono); font-size: var(--text-meta); letter-spacing: .04em; }
-  .contact-kicker > span { width: 8px; height: 8px; flex: none; background: var(--signal); }
   h1 { font-size: clamp(44px, 4.8vw, 72px); font-weight: 760; line-height: 1.2; letter-spacing: -.05em; }
   h1 > span { color: var(--accent); }
   .contact-intro { max-width: 42ch; margin-top: 28px; font-size: 17px; line-height: 1.85; }

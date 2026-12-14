@@ -437,19 +437,22 @@ const tocItems = [
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem 2rem;
     margin: 1.5rem 0 0;
-    padding: 0.9rem 0;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--signal);
+    background: var(--paper-raised);
   }
 
   .facts dt {
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: var(--text-meta);
     letter-spacing: 0.04em;
   }
 
   .facts dd {
     margin: 0.25rem 0 0;
-    font-size: 0.86rem;
+    font-size: .94rem;
     line-height: 1.6;
   }
 
@@ -474,8 +477,10 @@ const tocItems = [
   }
 
   .head-tags li {
-    border-color: var(--accent);
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
     color: var(--accent);
+    font-size: var(--text-meta);
   }
 
   /* Business context --------------------------------------------- */

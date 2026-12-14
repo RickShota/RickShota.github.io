@@ -1,0 +1,154 @@
+---
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+<button class="robot" type="button" data-enter-media aria-label={lang === 'zh' ? '和双角机器人打个招呼' : 'Say hello to the robot'}>
+  <svg viewBox="0 0 640 560" fill="none" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.4" fill="currentColor" />
+        <circle cx="6" cy="6" r="1.4" fill="currentColor" />
+      </pattern>
+      <pattern id="vent" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+        <path d="M1 0v8" stroke="#161919" stroke-width="4" />
+      </pattern>
+      <path id="spark" d="M0-30C3-8 6-4 24 0 6 4 3 8 0 30-3 8-6 4-24 0-6-4-3-8 0-30Z" />
+    </defs>
+    <!-- Screen-printed background -->
+    <circle cx="337" cy="278" r="226" fill="var(--signal)" />
+    <path d="M180 441A226 226 0 0 0 539 177Q442 420 180 441" fill="url(#dots)" opacity=".48" />
+    <path d="M130 182A230 230 0 0 1 298 49M543 386a236 236 0 0 1-88 94" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 7" />
+    <g fill="currentColor">
+      <use href="#spark" transform="translate(86 230)" />
+      <use href="#spark" transform="translate(119 202) scale(.45)" />
+      <use href="#spark" transform="translate(556 140) scale(.85)" />
+      <use href="#spark" transform="translate(582 111) scale(.42)" />
+      <path d="m115 123-38-19-4 13 40 12zm15-14-17-34-12 8 24 30z" />
+    </g>
+    <g stroke="#151819" stroke-width="6" fill="#fffef5">
+      <!-- Hoodie, collar and sleeve -->
+      <path fill="#161919" d="M155 479q-6-95 58-140l217-34q60 14 84 85l-43 78-75 27z" />
+      <path fill="#ff6a26" d="M158 458q-9-87 79-115l171-27q49 6 69 52l39 66-88 51-244 2z" />
+      <path fill="#fe5716" d="M215 369q-45-19-12-59 40-31 201-32 91-5 64 68l-95 59z" />
+      <path fill="#161919" d="M222 343q112 66 219-34l-10-7-195 9z" />
+      <path d="M379 389q39-43 73-54m-45 67 27-20M329 392l37 22v46" fill="none" stroke-width="4" />
+      <circle cx="385" cy="394" r="6" stroke-width="4" />
+      <path d="M385 396q12 17 2 43" fill="none" stroke="#161919" stroke-width="9" />
+      <path d="M385 396q12 17 2 43" fill="none" stroke="#fffef5" stroke-width="3" />
+      <path fill="#ff6b24" d="M430 393q-30 37-18 65 7 36 66 33 61-4 75-71l-71-31-27 27" />
+      <path fill="#d43d0b" stroke="none" d="M414 451q48 42 117-14l15-7q-17 64-87 58-45-1-45-37" />
+      <path d="m431 411-9 22m27-15-6 15" stroke-width="3" />
+      <path fill="#151819" d="M453 402q18-27 32-32l73 24q3 22-9 47z" />
+      <path d="m463 401 14-16m0 21 12-15m0 20 11-14m0 19 12-14m0 19 12-14m0 18 12-13m0 17 11-13" stroke="#707573" stroke-width="3" />
+      <!-- Monitor housing -->
+      <g class="helmet">
+        <g transform="rotate(-9 318 222)">
+          <rect x="124" y="168" width="63" height="113" rx="27" fill="#34393b" />
+          <rect x="119" y="184" width="34" height="80" rx="16" fill="#ff6421" />
+          <path d="M153 186q3-76 73-89 83-14 173-1 75 11 78 91l-4 72q-3 65-71 76-99 19-197 1-54-9-54-78z" />
+          <path fill="#bdc4bf" stroke="none" d="M155 262q28 65 206 45 76-9 93-87l20-21-4 59q-3 61-68 74-99 19-197 1-49-9-50-71" />
+          <path fill="url(#dots)" stroke="none" opacity=".45" d="M171 307q107 44 264-10l-14 21q-40 24-178 19-57-1-72-30" />
+          <path d="M339 97q78 2 86 77l-3 98q-2 42-35 64" fill="none" stroke-width="3" />
+          <!-- Twin horns -->
+          <path d="M171 132q-21-30-3-81 5-13 13-1 15 29 52 49-31 32-62 33Z" fill="#ff641c" />
+          <path d="M181 80q4 19 19 28l-22 12q-5-14 3-40" fill="#ffaf69" stroke="none" />
+          <path d="M357 104q38-18 56-63 6-12 12 1 20 64-3 91-43 3-65-29Z" fill="#ff641c" />
+          <path d="M380 105q25-14 38-44-1 28-17 51z" fill="#ffb774" stroke="none" />
+          <path d="M353 102q18 34 69 34" stroke-width="9" />
+          <path d="m369 107 10 8m11 4 9 3" stroke-width="3" />
+          <path fill="#808884" d="M161 193q3-49 51-55 84-9 139 1 43 6 47 55l-2 64q-1 43-45 51-74 12-146-1-41-6-44-50Z" stroke-width="4" />
+          <path fill="#141719" d="M166 202q1-44 48-51 75-9 132 1 37 4 40 52v50q0 39-41 45-75 11-139-1-39-8-39-47Z" />
+          <path fill="#2d3234" stroke="none" d="M172 243v-42q1-41 44-46l85-4-122 125q-6-10-7-33m21 45 135-134 16 2-137 137-14-5" />
+          <path d="M181 199q2-26 28-31m11-2 17-1" stroke="#707677" stroke-width="4" fill="none" />
+          <!-- LED face -->
+          <g class="eyes" fill="#fffef3" stroke="none">
+            <rect x="211" y="200" width="24" height="50" rx="12" />
+            <rect x="309" y="200" width="24" height="50" rx="12" />
+          </g>
+          <path d="M253 249q17 26 38 0" fill="none" stroke="#fffef3" stroke-width="8" />
+          <path d="m194 250-4 7m14-7-4 7m142-7-4 7m14-7-4 7" stroke="#ff7026" stroke-width="5" />
+          <path d="M254 117h48" stroke-width="5" />
+          <circle cx="317" cy="117" r="4" fill="#ff5a15" stroke-width="2" />
+          <rect x="289" y="323" width="54" height="8" fill="url(#vent)" stroke="none" />
+          <circle cx="191" cy="317" r="3" fill="#161919" stroke="none" />
+          <!-- Headset -->
+          <rect x="409" y="168" width="92" height="122" rx="43" fill="#34393b" />
+          <rect x="426" y="167" width="80" height="121" rx="40" fill="#ff661d" />
+          <path d="M443 193q7-14 22-14" stroke="#ffbb7a" stroke-width="5" />
+          <rect x="444" y="192" width="51" height="72" rx="25" fill="#161919" stroke-width="3" />
+          <path d="m471 204-17 28h13l-4 20 23-30h-15l6-18Z" stroke="none" fill="#fffef5" />
+          <path d="M460 286q7 56-96 52" fill="none" stroke-width="9" />
+          <rect x="335" y="328" width="42" height="20" rx="10" fill="#282c2d" stroke-width="4" />
+        </g>
+      </g>
+      <!-- Articulated glove -->
+      <g class="glove">
+        <path d="M476 382q-19-24-10-52l15-22-12-62q-4-27 15-29 16-1 21 23l16 59 31-63q11-24 29-13 14 9 1 32l-29 61q30 12 16 45l-24 40q-6 8-19 4Z" />
+        <path d="M471 329q-12-24 7-30l43 8q19 6 9 22-6 12-31 8 11 15-3 35" />
+        <path d="M541 310q15 0 13 15l-11 26q-6 13-20 8-12-6-5-21l6-6q11-9 0-23z" stroke-width="4" />
+        <path d="M556 320q23-1 14 23l-11 16q-9 10-18 4-8-5 0-16Z" stroke-width="4" />
+        <path d="M477 264q13-8 30-7m33 9q18-1 28 13M486 301l-4-18m45 9 9-18m-40 92 20 11" fill="none" stroke-width="3" />
+        <path fill="#bdc4bf" stroke="none" d="M469 346q8 18 17 23 33 21 66 7l-14 26-59-22z" />
+        <path d="M462 378q-2-9 9-10l79 27q11 4 5 16l-5 11-94-33Z" fill="#fffef5" />
+      </g>
+      <!-- Workstation -->
+      <path d="M109 501h322m-352 0h13m358 0h54" stroke="currentColor" stroke-width="5" />
+      <path fill="#b2bab7" d="m337 477 108-5q10 2 3 10l-19 12H142l-12-17z" />
+      <path fill="#42484a" d="M52 328q-7-18 12-18h218q15 0 20 13l54 152H104z" />
+      <path fill="#222628" d="M57 317h216q12 0 16 11l50 145H105Z" stroke-width="3" />
+      <path d="M72 327h78m8 0h12" stroke="#676e70" stroke-width="3" />
+      <path d="M106 471h250l6 23H122q-9 0-12-9z" fill="#363b3c" />
+      <path d="m369 481 40-1" stroke-width="3" />
+      <path d="M288 444h28" stroke="#ff6721" stroke-width="8" stroke-dasharray="3 6" stroke-linecap="butt" />
+      <path d="m168 377-14 16 25 15m27-31 25 16-15 15m-24-41-1 50" stroke="#ff6721" fill="none" stroke-width="9" />
+    </g>
+    <g class="cheers" fill="var(--ink)">
+      <path d="m514 211 2-49 14 3-10 46zm24 3 21-31 9 8-26 26z" />
+      <use href="#spark" transform="translate(581 432) scale(.58)" />
+    </g>
+  </svg>
+</button>
+
+<script>
+  const robot = document.querySelector<HTMLButtonElement>('.robot');
+  let reset: number;
+  robot?.addEventListener('click', () => {
+    window.clearTimeout(reset);
+    robot.classList.add('greeting');
+    reset = window.setTimeout(() => robot.classList.remove('greeting'), 1050);
+  });
+</script>
+
+<style>
+  .robot {
+    display: block;
+    width: 100%;
+    justify-self: center;
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  svg { display: block; width: 100%; }
+  .helmet { transform-origin: 325px 335px; }
+  .glove { transform-origin: 510px 390px; }
+  .eyes { transform-origin: 270px 225px; }
+  .cheers { opacity: 0; }
+  .greeting .cheers { opacity: 1; }
+  .greeting .eyes { transform: scaleY(.2); }
+  @media (prefers-reduced-motion: no-preference) {
+    .helmet, .eyes, .cheers { transition: transform .24s ease-out, opacity .2s; }
+    .robot:is(:hover, :focus-visible) .helmet { transform: rotate(4deg); }
+    .greeting .glove { animation: wave .36s ease-in-out 2; }
+  }
+  @keyframes wave {
+    30% { transform: rotate(11deg); }
+    70% { transform: rotate(-6deg); }
+  }
+  @media (min-width: 768px) {
+    .robot { max-width: max(480px, 78svh); }
+  }
+  @media (max-width: 767px) {
+    .robot { max-width: clamp(270px, 43svh, 425px); }
+  }
+</style>
