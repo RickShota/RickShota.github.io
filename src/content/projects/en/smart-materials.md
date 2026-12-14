@@ -1,6 +1,6 @@
 ---
 name: "Logistics Materials Management"
-period: "Dec 2025 — Apr 2026"
+period: "Aug 2025 — Jan 2026"
 role: "Front-end lead · Migration and intelligence"
 audience: "Materials staff, approvers, management and dashboard users"
 summary: "Migrated a legacy Vue 2 system to Vue 3 without stopping the business, then added AI analysis to turn an operations tool into an analysis platform."
@@ -78,5 +78,5 @@ media:
   - "AI analysis reports and charts"
   - "SSE / WebSocket connection state diagram"
   - "Industrial PAD adaptation screenshots"
-order: 2
+order: 3
 ---

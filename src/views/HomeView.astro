@@ -25,7 +25,7 @@ const archive = projects.filter((project) => !featuredIds.includes(projectSlug(p
 const copy = {
   zh: {
     description:
-      '榕（RickRone）的工程作品集：近 4 年 ToB 企业级开发经验，前端为主，也写 Java 后端。项目覆盖物流、智慧仓储、AI 应用与工程化基建。',
+      '榕（RickRone）的工程作品集：近 4 年 ToB 企业级开发经验，前端为主，也写 Java 后端与 Node.js BFF。项目覆盖物流、智慧仓储、BFF 网关、AI 应用与工程化基建。',
     portfolio: '工程作品集',
     kicker: '榕 · ToB 全栈开发工程师',
     heroTitle: '工业互联网，',
@@ -63,10 +63,11 @@ const copy = {
     ],
     summaries: {
       'smart-warehouse': '扫码、离线缓存与增量同步，让弱网下的仓储作业继续运行。',
-      'ai-platform': '统一模型接入、会话交互与权限，打通前端和 Spring Boot 服务。',
+      'ai-platform': '统一模型接入、Agent 编排与权限，打通前端和 Spring Boot 服务。',
       'aui-components': '把组件、测试、文档与发布，放进一套可复用的工程体系。',
     } as Record<string, string>,
     archiveSummaries: {
+      'bff-gateway': '接口聚合 · 鉴权缓存 · 配置化接入',
       'smart-materials': 'Vue 迁移 · 实时通信 · AI 分析',
       'cms-platform': '内容编排 · 多端分发 · 平台建设',
       'lowcode-platform': '可视化搭建 · 组件协议 · 工程化',
@@ -82,7 +83,7 @@ const copy = {
     capabilityDetails: [
       '从多角色权限到审批流，先理清物流、仓储和物资管理的业务边界。',
       '组件库、Monorepo、测试与 CI/CD，让多人协作和多产品线复用有据可循。',
-      '用 Spring Boot、Redis 与 RabbitMQ，连接模型 API、RAG 检索与认证链路。',
+      '用 Spring Boot、Node.js BFF、Redis 与 RabbitMQ，连接模型 API、Agent / MCP、RAG 检索与认证链路。',
       '处理扫码、离线同步和平台差异，让现场作业适应真实的网络条件。',
     ],
     stackLabel: '项目实战',
@@ -93,13 +94,13 @@ const copy = {
     labHeading: '保持好奇，',
     labHeadingBreak: '继续动手。',
     labIntro: '工作之外，关注工业 AI 与企业 AI 应用，把新的想法逐步变成可验证的实验。',
-    labBoundary: '这些方向处于学习或方案阶段，尚未作为生产项目交付。FDE 是长期职业方向。',
+    labBoundary: '工业 AI 等方向仍处于学习或方案阶段，尚未作为独立生产项目交付；Agent / MCP 已在 AI 中台项目中落地。FDE 是长期职业方向。',
     labLink: '查看技术探索',
     filterStatus: '显示 {n} 个项目',
   },
   en: {
     description:
-      "RickRone's engineering portfolio: nearly 4 years of ToB enterprise development, front-end focused with Java back-end work. Projects across logistics, smart warehousing, AI applications and engineering foundations.",
+      "RickRone's engineering portfolio: nearly 4 years of ToB enterprise development, front-end focused with Java back-end and Node.js BFF work. Projects across logistics, smart warehousing, BFF gateways, AI applications and engineering foundations.",
     portfolio: 'Engineering portfolio',
     kicker: '榕 · ToB full-stack engineer',
     heroTitle: 'Industrial internet,',
@@ -137,10 +138,11 @@ const copy = {
     ],
     summaries: {
       'smart-warehouse': 'Scanning, offline cache and incremental sync keep warehouse work running on weak networks.',
-      'ai-platform': 'One model gateway, conversation UI and permissions, connecting the front end to Spring Boot services.',
+      'ai-platform': 'One model gateway, agent orchestration and permissions, connecting the front end to Spring Boot services.',
       'aui-components': 'Components, tests, docs and releases in one reusable engineering system.',
     } as Record<string, string>,
     archiveSummaries: {
+      'bff-gateway': 'API aggregation · auth & cache · config-based onboarding',
       'smart-materials': 'Vue migration · real-time channels · AI analysis',
       'cms-platform': 'Content orchestration · multi-site publishing · platform build',
       'lowcode-platform': 'Visual building · component contracts · engineering',
@@ -156,7 +158,7 @@ const copy = {
     capabilityDetails: [
       'From multi-role permissions to approval flows, clarify the boundaries of logistics, warehousing and materials management first.',
       'Component libraries, Monorepo, testing and CI/CD make multi-team and multi-product reuse repeatable.',
-      'Spring Boot, Redis and RabbitMQ connect model APIs, RAG retrieval and authentication pipelines.',
+      'Spring Boot, Node.js BFF, Redis and RabbitMQ connect model APIs, Agent / MCP, RAG retrieval and authentication pipelines.',
       'Handle scanning, offline sync and platform differences so field work fits real network conditions.',
     ],
     stackLabel: 'In production',
@@ -167,7 +169,7 @@ const copy = {
     labHeading: 'Stay curious,',
     labHeadingBreak: 'keep building.',
     labIntro: 'Outside work I explore industrial AI and enterprise AI, turning new ideas into verifiable experiments.',
-    labBoundary: 'These directions are in study or design stages, not delivered production projects. FDE is a long-term career direction.',
+    labBoundary: 'Industrial AI and related directions remain in study or design stages and are not delivered as standalone production projects; agent / MCP work is already live in the AI platform. FDE is a long-term career direction.',
     labLink: 'View the lab',
     filterStatus: 'Showing {n} projects',
   },
@@ -203,7 +205,7 @@ const copy = {
             <div class="delivery-head"><span>{copy.delivery}</span><span>{copy.illustrative}</span></div>
             <ol class="delivery-nodes">
               <li><span class="node-index">01</span><div><b>{copy.nodeFrontend}</b><span>Vue / React / TypeScript</span></div><span class="node-plus" aria-hidden="true">+</span></li>
-              <li><span class="node-index">02</span><div><b>{copy.nodeApi}</b><span>Spring Boot / Redis / MQ</span></div><span class="node-plus" aria-hidden="true">+</span></li>
+              <li><span class="node-index">02</span><div><b>{copy.nodeApi}</b><span>Spring Boot / BFF / Redis</span></div><span class="node-plus" aria-hidden="true">+</span></li>
               <li><span class="node-index">03</span><div><b>{copy.nodeBuild}</b><span>Docker / Nginx / CI/CD</span></div><span class="node-plus" aria-hidden="true"><Icon name="arrow-up-right" /></span></li>
             </ol>
           </div>
@@ -211,7 +213,7 @@ const copy = {
         </aside>
       </div>
       <div class="hero-foot">
-        <dl class="hero-facts"><div><dt>{copy.factEnterprise}</dt><dd>{copy.factEnterpriseValue}</dd></div><div><dt>{copy.factCases}</dt><dd>06</dd></div><div><dt>{copy.factLines}</dt><dd>10+</dd></div></dl>
+        <dl class="hero-facts"><div><dt>{copy.factEnterprise}</dt><dd>{copy.factEnterpriseValue}</dd></div><div><dt>{copy.factCases}</dt><dd>{String(projects.length).padStart(2, '0')}</dd></div><div><dt>{copy.factLines}</dt><dd>10+</dd></div></dl>
         <a class="scroll-cue" href="#projects">{copy.scroll} <span aria-hidden="true"><Icon name="arrow-down" /></span></a>
       </div>
     </div>
@@ -248,7 +250,7 @@ const copy = {
       <div class="capability-grid">
         {capabilities.map((capability, index) => <a class="capability" href={localePath(lang, capability.href)}><span class="capability-index mono">{capability.index}</span><div><h3>{copy.capabilityTitles[index]}</h3><p>{copy.capabilityDetails[index]}</p><span class="capability-proof">{capability.proof}</span></div><span class="project-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span></a>)}
       </div>
-      <div class="stack-strip" id="stack"><span class="mono">{copy.stackLabel}</span><p>Vue / React / TypeScript / Java / Spring Boot / Docker</p><a class="m-link" href={localePath(lang, '/about/#stack')}>{copy.stackLink}<Icon name="arrow-up-right" /></a></div>
+      <div class="stack-strip" id="stack"><span class="mono">{copy.stackLabel}</span><p>Vue / React / TypeScript / Node.js / Java / Spring Boot / Docker</p><a class="m-link" href={localePath(lang, '/about/#stack')}>{copy.stackLink}<Icon name="arrow-up-right" /></a></div>
     </div>
   </section>
 

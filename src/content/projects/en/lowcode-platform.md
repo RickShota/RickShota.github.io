@@ -1,6 +1,6 @@
 ---
 name: "Unified Low-code Platform"
-period: "Aug 2025 — Dec 2025"
+period: "Dec 2024 — Mar 2025"
 role: "Front-end lead · 0 to 1"
 audience: "Business operations, implementation staff and front-end developers"
 summary: "Page building becomes a visual platform, with component contracts, drag-and-drop composition and data binding connected in one pass."

@@ -1,6 +1,6 @@
 ---
 name: AUI 企业级组件库
-period: 2025.04 — 2025.08
+period: 2024.06 — 2024.10
 role: 组件库负责人
 audience: 公司内部 10+ 产品线的前端团队
 summary: 10+ 产品线共用的 Vue3 组件库，从 Monorepo 工程体系到 50+ 组件的测试与文档生态。
@@ -76,5 +76,5 @@ media:
   - 核心组件示例与 API 表格
   - Vitest 测试报告
   - Monorepo 目录结构图
-order: 4
+order: 7
 ---

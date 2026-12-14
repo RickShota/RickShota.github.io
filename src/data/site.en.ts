@@ -10,8 +10,8 @@ export const site = {
   email: 'rickrone@qq.com',
   avatar: '/images/headportrait.jpg',
   intro:
-    'Nearly 4 years of full-stack development with a front-end focus, building complex B2B systems for logistics, warehousing and materials management. Primarily Vue / React / TypeScript, with hands-on Java / Spring Boot API development, Redis caching, RabbitMQ messaging and Docker-based delivery. Currently exploring industrial AI and enterprise AI adoption; Forward Deployed Engineer is the long-term direction.',
-  now: 'Employed, leading full-stack development and engineering foundations for an enterprise product line; I currently work on both the front end and Spring Boot services of an AI platform, while continuing to explore industrial AI.',
+    'Nearly 4 years of full-stack development with a front-end focus, building complex B2B systems for logistics, warehousing and materials management. Primarily Vue / React / TypeScript, with hands-on Java / Spring Boot API development, Node.js BFF aggregation, Redis caching, RabbitMQ messaging and Docker-based delivery; on an enterprise AI platform I have worked with SSE streaming, RAG retrieval, agent orchestration and an MCP tool layer. Currently exploring industrial AI and enterprise AI adoption; Forward Deployed Engineer is the long-term direction.',
+  now: 'Employed, leading full-stack development and engineering foundations for an enterprise product line; I currently work on the front end and part of the Spring Boot services of an AI platform that already serves six business lines, while continuing to explore industrial AI.',
   availability: 'Open to full-time roles first; remote collaboration and project-based work are also possible',
   resumeUpdated: 'Dec 2026',
 };
@@ -29,28 +29,30 @@ export const experience: ExperienceItem[] = [
     role: 'Full-stack Engineer · Front-end',
     period: 'Apr 2025 — Present',
     summary:
-      'Own full-stack delivery plus engineering and containerization foundations for an enterprise product line; drive TypeScript, Composition API and micro-frontends; contribute to logistics, CMS and AI platform projects.',
+      'Own full-stack delivery plus engineering and containerization foundations for an enterprise product line; drive TypeScript, Composition API and micro-frontends; contribute to CMS, logistics, BFF and AI platform projects.',
     points: [
       'Lead full-stack development of an application product line: data visualization, workflow engine and permission center on Vben Admin (Vue 3 + Vite), plus core back-end APIs, from prototype to production delivery.',
       'Lead engineering and containerization foundations: a custom CLI scaffold, shared code standards and commit checks, a private NPM registry, a component documentation site and CI/CD pipelines; push Docker builds and automated deployment for consistent delivery across environments.',
       'Evolve the stack over time: extend Vben Admin internals, maintain internal component and utility libraries, apply TypeScript and Composition API in depth, and introduce micro-frontends for parallel team development.',
-      'On the AI platform project, own the front end and part of the Spring Boot back end, including SSO integration, JWT + RBAC authorization and a RabbitMQ-based asynchronous logging pipeline.',
+      'On the AI platform project, own the front end and part of the Spring Boot back end, including SSO integration, JWT + RBAC authorization, a RabbitMQ-based asynchronous logging pipeline, and agent orchestration / MCP tool layer work.',
+      'Lead the business BFF aggregation gateway: aggregate downstream APIs with Koa + TypeScript, centralize authentication, caching, timeout fallback and logging, and support configuration-based onboarding for multiple business lines.',
     ],
-    keywords: ['Full-stack delivery', 'Admin systems', 'Engineering', 'Containerization'],
+    keywords: ['Full-stack delivery', 'Admin systems', 'Engineering', 'Containerization', 'BFF'],
   },
   {
     company: 'An enterprise IT services company',
     role: 'Front-end Engineer',
     period: 'Feb 2023 — Apr 2025',
     summary:
-      'Owned the front-end architecture for a public-service business line, built a card composition system and Monorepo tooling, and contributed to a cross-platform warehousing app.',
+      'Owned the front-end architecture for a public-service business line, built a card composition system and Monorepo tooling, and led the component library, low-code platform and cross-platform warehousing app.',
     points: [
       'Owned front-end architecture and development for a public-service business line: abstracted shared card containers, state management and data contracts into a configurable card orchestration system for the message center, service portal and task dashboard.',
       'Contributed to engineering foundations: designed a Monorepo micro-frontend architecture, built a private NPM registry and shared build plugins, and introduced GitLab CI/CD pipelines.',
+      'Led front-end development of the company-wide AUI component library and low-code platform: shared component contracts, visual composition and cross-platform rendering.',
       'Built a structured WIKI knowledge base, standardized tech talks and code reviews, and documented architecture decisions, component conventions and engineering configuration.',
-      'Contributed to the cross-platform architecture and offline workflow of a mobile warehousing app, keeping receiving, stocktaking and handover usable on weak warehouse networks.',
+      'Led the cross-platform architecture and offline workflow of a mobile warehousing app, keeping receiving, stocktaking and handover usable on weak warehouse networks.',
     ],
-    keywords: ['Card orchestration', 'Monorepo', 'Cross-platform', 'CI/CD'],
+    keywords: ['Card orchestration', 'Monorepo', 'Low-code', 'Cross-platform', 'CI/CD'],
   },
 ];
 
@@ -87,8 +89,8 @@ export const capabilities: CapabilityItem[] = [
     index: '03',
     title: 'Full-stack delivery and AI integration',
     detail:
-      'LLM APIs, SSE streaming, RAG retrieval with graceful fallback; Spring Boot services, Redis caching and RabbitMQ pipelines on the AI platform, with containerized delivery on both ends.',
-    proof: 'AI platform · Logistics AI analysis',
+      'LLM APIs, SSE streaming, RAG retrieval with graceful fallback, agent orchestration and an MCP tool layer; Spring Boot services, Redis caching and RabbitMQ pipelines on the AI platform, plus a Node.js BFF gateway, with containerized delivery on both ends.',
+    proof: 'AI platform · BFF gateway · Logistics AI analysis',
     href: '/projects/ai-platform/',
     linkLabel: 'View the AI platform case',
   },
@@ -132,13 +134,13 @@ export const skillTiers: SkillTier[] = [
       },
       {
         name: 'Back end & data',
-        items: ['Java', 'Spring Boot', 'MyBatis-Plus', 'MySQL', 'Redis', 'RabbitMQ', 'Spring Security + JWT', 'OAuth2'],
-        usage: 'AI platform APIs and auth; MySQL indexing and transactions, Redis caching and reliable RabbitMQ consumption',
+        items: ['Java', 'Spring Boot', 'MyBatis-Plus', 'MySQL', 'Redis', 'RabbitMQ', 'Spring Security + JWT', 'OAuth2', 'Node.js / Koa / Express (BFF)'],
+        usage: 'AI platform APIs, auth and BFF aggregation; MySQL indexing and transactions, Redis caching and reliable RabbitMQ consumption',
       },
       {
         name: 'AI, cross-platform & visualization',
-        items: ['LLM API integration', 'SSE streaming', 'Spring AI', 'RAG retrieval & fallback', 'uni-app', 'ECharts', 'AMap SDK', 'Claude Code / Codex / Antigravity'],
-        usage: 'AI features, RAG retrieval, mobile field work and data dashboards',
+        items: ['LLM API integration', 'SSE streaming', 'Spring AI', 'Agent orchestration / Tool Calling', 'MCP tool layer', 'RAG retrieval & fallback', 'Python', 'uni-app', 'ECharts', 'AMap SDK', 'Claude Code / Codex / Antigravity'],
+        usage: 'AI features, agent orchestration and tool wrapping, RAG retrieval, mobile field work and data dashboards',
       },
     ],
   },
@@ -153,11 +155,6 @@ export const skillTiers: SkillTier[] = [
         items: ['Webpack', 'react-window / react-virtualized'],
         usage: 'Build configuration and long-list virtualization',
       },
-      {
-        name: 'Server side',
-        items: ['Node.js (BFF / API layer)', 'Express / Koa'],
-        usage: 'API layers and integration; complex server logic stays in Java',
-      },
     ],
   },
   {
@@ -167,9 +164,9 @@ export const skillTiers: SkillTier[] = [
     note: 'These areas are in study, practice or solution-design stages and are not presented as delivered experience.',
     groups: [
       {
-        name: 'AI applications',
-        items: ['Agent', 'MCP'],
-        usage: 'Tool calling and protocol experiments',
+        name: 'AI engineering',
+        items: ['General agent orchestration', 'Tool-calling evaluation'],
+        usage: 'Orchestration and evaluation experiments beyond the platform',
       },
       {
         name: 'Industrial software',
@@ -201,13 +198,14 @@ export const explorations: Exploration[] = [
   },
   {
     id: 'agent',
-    statusKey: 'learning',
-    status: 'Learning',
-    title: 'Agent / MCP and enterprise AI engineering',
+    statusKey: 'experimenting',
+    status: 'Experimenting',
+    title: 'Generalizing agent / MCP patterns',
     summary:
-      'Exploring LLM tool calling, task orchestration and the MCP protocol, with attention to context management, permissions and traceability in enterprise AI applications.',
-    plans: ['Tool calling and task orchestration', 'Citation tracking for knowledge retrieval', 'MCP protocol and external tool integration'],
-    boundary: 'Research and experimentation only; no production project yet.',
+      'Building on the agent orchestration and MCP tool layer delivered inside the AI platform, I keep exploring general task orchestration, tool-protocol integration and call traceability.',
+    plans: ['Multi-tool orchestration and failure retry', 'MCP tool onboarding and permission boundaries', 'Traceability and evaluation of tool-call chains'],
+    boundary:
+      'Agent orchestration and the MCP tool layer are already delivered inside the platform; general-purpose orchestration and evaluation remain experiments and are not presented as standalone projects.',
   },
 ];
 
@@ -217,7 +215,7 @@ export const industry = {
   tags: ['Logistics', 'Warehouse operations', 'Materials management', 'Approval flows', 'Field work', 'Dashboards'],
   stats: [
     { value: 'Nearly 4 years', label: 'ToB enterprise software' },
-    { value: '6', label: 'Enterprise projects (anonymized)' },
+    { value: '7', label: 'Enterprise projects (anonymized)' },
     { value: '3', label: 'Logistics / warehousing / materials domains' },
   ],
   evidence: [
@@ -237,7 +235,7 @@ export const industry = {
     },
     {
       title: 'Enterprise platform building',
-      scenario: 'Content platform, low-code, component library and AI platform',
+      scenario: 'Content platform, low-code, component library, BFF gateway and AI platform',
       response: 'Reuse across product lines, unified contracts and engineered delivery',
       href: '/#projects',
       linkLabel: 'Browse all cases',
@@ -255,7 +253,7 @@ export const industry = {
 
 export const careerDirection = {
   statement:
-    'Starting from enterprise business systems and the industrial internet, I connect the front end, Java services and the deployment path, while exploring how enterprise AI and industrial intelligence land in real work. My goal is to grow into an engineer who can independently own system design, API development and delivery, moving toward industrial AI and Forward Deployed Engineering.',
+    'Starting from enterprise business systems and the industrial internet, I connect the front end, Node.js BFF, Java services and the deployment path, while exploring how enterprise AI and industrial intelligence land in real work. My goal is to grow into an engineer who can independently own system design, API development and delivery, moving toward industrial AI and Forward Deployed Engineering.',
   fdeNote:
     'FDE (Forward Deployed Engineer) is a career direction, not my current title. The sections above separate project evidence, current learning and future goals; learning work is never written up as production experience.',
   vertical: [
@@ -265,11 +263,12 @@ export const careerDirection = {
   ],
   horizontal: [
     { name: 'Java back end & full stack', status: 'In projects', statusKey: 'practice' },
+    { name: 'Node.js BFF gateway', status: 'In projects', statusKey: 'practice' },
     { name: 'Enterprise AI · LLM / SSE', status: 'In projects', statusKey: 'practice' },
     { name: 'RAG retrieval & fallback', status: 'Practiced', statusKey: 'practice' },
+    { name: 'Agent / MCP', status: 'In projects', statusKey: 'practice' },
     { name: 'Redis / RabbitMQ / auth', status: 'In projects', statusKey: 'practice' },
     { name: 'Docker & containerized delivery', status: 'In projects', statusKey: 'practice' },
-    { name: 'Agent / MCP', status: 'Learning', statusKey: 'learning' },
     { name: 'Industrial device integration', status: 'Learning', statusKey: 'learning' },
     { name: 'Industrial AI & FDE', status: 'Learning', statusKey: 'learning' },
     { name: 'Customer discovery & solution design', status: 'Practiced', statusKey: 'practice' },
@@ -286,6 +285,7 @@ export const careerDirection = {
         'Authentication and permissions: Spring Security + JWT, RBAC and method-level checks',
         'Cloud-native delivery: Docker multi-stage builds, Nginx and multi-environment deployment',
         'AI integration: model APIs, SSE streaming, RAG retrieval and context management',
+        'Agent / MCP: ReAct orchestration, MCP tool wrapping and error feedback',
       ],
     },
     {
@@ -293,7 +293,7 @@ export const careerDirection = {
       label: 'Learning and practicing',
       tone: 'learning',
       items: [
-        'Agent / MCP: tool calling and protocol experiments',
+        'General agent orchestration and tool-calling evaluation: experiments beyond the platform',
         'Industrial communication: Modbus TCP / OPC UA basics and device data simulation',
         'Industrial AI maintenance assistant: solution design, no public code yet',
         'FDE skills: customer-site problem framing, solution design and private deployment',

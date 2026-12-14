@@ -8,8 +8,8 @@ export const site = {
   email: 'rickrone@qq.com',
   avatar: '/images/headportrait.jpg',
   intro:
-    '近 4 年全栈开发经验（前端为主），长期围绕物流、仓储与物资管理场景建设复杂 B 端系统；能独立完成 Vue / React / TypeScript 前端、Java / Spring Boot 接口、Redis 缓存、RabbitMQ 异步链路与 Docker 容器化部署。持续关注工业 AI 与企业 AI 应用落地，FDE 是长期发展方向。',
-  now: '在职，负责企业级产品全栈开发与工程化基建；目前在 AI 中台项目中承担前端与部分 Spring Boot 后端开发，并持续探索工业 AI 与企业 AI 应用落地。',
+    '近 4 年全栈开发经验（前端为主），长期围绕物流、仓储与物资管理场景建设复杂 B 端系统；能独立完成 Vue / React / TypeScript 前端、Java / Spring Boot 接口、Node.js BFF 聚合层、Redis 缓存、RabbitMQ 异步链路与 Docker 容器化部署；在企业 AI 中台实践过 SSE 流式对话、RAG 检索、Agent 编排与 MCP 工具层。持续关注工业 AI 与企业 AI 应用落地，FDE 是长期发展方向。',
+  now: '在职，负责企业级产品全栈开发与工程化基建；目前负责 AI 智能化中台的前端与部分 Spring Boot 后端开发，已支撑 6 条业务线接入，并持续探索工业 AI 与企业 AI 应用落地。',
   availability: '优先寻找全职机会，也接受远程协作与项目制合作',
   resumeUpdated: '2026.12',
 };
@@ -35,27 +35,29 @@ export const experience: ExperienceItem[] = [
     company: '上海易**信息技术股份有限公司',
     role: '全栈开发工程师 · 前端方向',
     period: '2025.04 — 至今',
-    summary: '负责企业级产品线全栈开发与团队工程化、容器化基建，推动 TypeScript、Composition API 与微前端落地；参与物流物资、CMS 与 AI 中台等 ToB 项目。',
+    summary: '负责企业级产品线全栈开发与团队工程化、容器化基建，推动 TypeScript、Composition API 与微前端落地；参与 CMS、物流物资、BFF 聚合网关与 AI 中台等 ToB 项目。',
     points: [
       '主导应用级产品线全栈开发，基于 Vben Admin（Vue3 + Vite）负责数据可视化、工作流引擎、权限中心等核心模块，并承担核心后端接口研发，覆盖从原型到生产交付的完整闭环。',
       '主导团队工程化与容器化基建：定制 CLI 脚手架、统一代码规范与提交校验，搭建私有 NPM、组件库文档站与 CI/CD 流水线，推动 Docker 构建与自动化部署，保障多环境一致交付。',
       '持续演进技术栈：扩展 Vben Admin 底层模块、维护内部组件库与工具库，推动 TypeScript 与 Composition API 深度应用，落地微前端支撑多团队并行开发。',
-      '在 AI 智能化中台项目中承担前端与部分 Spring Boot 后端开发，落地统一认证中心（SSO）接入、JWT + RBAC 权限体系与 RabbitMQ 异步日志链路。',
+      '在 AI 智能化中台项目中承担前端与部分 Spring Boot 后端开发，落地统一认证中心（SSO）接入、JWT + RBAC 权限体系与 RabbitMQ 异步日志链路，并参与 Agent 编排与 MCP 工具层建设。',
+      '主导业务中台 BFF 聚合网关：基于 Koa + TypeScript 聚合下游接口，统一鉴权、缓存、超时降级与日志，支撑多条业务线配置化接入。',
     ],
-    keywords: ['全栈交付', '中后台', '工程化', '容器化'],
+    keywords: ['全栈交付', '中后台', '工程化', '容器化', 'BFF'],
   },
   {
     company: '安徽三禾**信息科技有限公司',
     role: '前端开发工程师',
     period: '2023.02 — 2025.04',
-    summary: '负责公共服务业务线前端架构，建设卡片编排系统与 Monorepo 工程体系；参与仓储现场跨端应用建设。',
+    summary: '负责公共服务业务线前端架构，建设卡片编排系统与 Monorepo 工程体系；主导组件库、低代码平台与仓储现场跨端应用建设。',
     points: [
       '负责公共服务业务线前端架构与开发，抽象通用卡片容器、状态管理与数据协议，构建可配置的卡片编排系统，支撑消息中心、服务门户与任务看板迭代。',
       '参与工程化体系建设：设计 Monorepo 微前端架构，搭建私有 NPM 与通用构建插件，推动 GitLab CI/CD 流水线落地。',
+      '主导公司级 AUI 组件库与统一低代码平台的前端建设，沉淀组件协议、可视化搭建与多端渲染能力。',
       '搭建结构化 WIKI 知识库，规范技术分享与 Code Review，沉淀架构设计、组件规范与工程化配置文档。',
-      '参与移动端智慧仓储的跨端架构与离线作业方案，支持仓库现场在弱网环境下完成出入库、盘点与签收。',
+      '主导移动端智慧仓储的跨端架构与离线作业方案，支持仓库现场在弱网环境下完成出入库、盘点与签收。',
     ],
-    keywords: ['卡片编排', 'Monorepo', '跨端作业', 'CI/CD'],
+    keywords: ['卡片编排', 'Monorepo', '低代码', '跨端作业', 'CI/CD'],
   },
 ];
 
@@ -98,8 +100,8 @@ export const capabilities: CapabilityItem[] = [
   {
     index: '03',
     title: '全栈交付与 AI 应用接入',
-    detail: '大模型 API、SSE 流式输出、RAG 检索增强与降级；在 AI 中台承担 Spring Boot 接口、Redis 缓存与 RabbitMQ 异步链路，具备前后端容器化部署经验。',
-    proof: 'AI 智能化中台 · 物流 AI 分析',
+    detail: '大模型 API、SSE 流式输出、RAG 检索增强与降级，以及 Agent 编排与 MCP 工具层；在 AI 中台承担 Spring Boot 接口、Redis 缓存与 RabbitMQ 异步链路，并建设 Node.js BFF 聚合网关，具备前后端容器化部署经验。',
+    proof: 'AI 智能化中台 · BFF 聚合网关 · 物流 AI 分析',
     href: '/projects/ai-platform/',
     linkLabel: '查看 AI 中台案例',
   },
@@ -154,13 +156,13 @@ export const skillTiers: SkillTier[] = [
       },
       {
         name: '后端与数据',
-        items: ['Java', 'Spring Boot', 'MyBatis-Plus', 'MySQL', 'Redis', 'RabbitMQ', 'Spring Security + JWT', 'OAuth2'],
-        usage: 'AI 中台接口、认证授权；MySQL 索引与事务、Redis 缓存与 RabbitMQ 可靠消费',
+        items: ['Java', 'Spring Boot', 'MyBatis-Plus', 'MySQL', 'Redis', 'RabbitMQ', 'Spring Security + JWT', 'OAuth2', 'Node.js / Koa / Express（BFF）'],
+        usage: 'AI 中台接口、认证授权与 BFF 聚合；MySQL 索引与事务、Redis 缓存与 RabbitMQ 可靠消费',
       },
       {
         name: 'AI、跨端与可视化',
-        items: ['大模型 API 集成', 'SSE 流式输出', 'Spring AI', 'RAG 检索与降级', 'uni-app', 'ECharts', '高德地图 SDK', 'Claude Code / Codex / Antigravity'],
-        usage: 'AI 能力接入、RAG 检索增强、移动作业与数据看板',
+        items: ['大模型 API 集成', 'SSE 流式输出', 'Spring AI', 'Agent 编排 / Tool Calling', 'MCP 工具层', 'RAG 检索与降级', 'Python', 'uni-app', 'ECharts', '高德地图 SDK', 'Claude Code / Codex / Antigravity'],
+        usage: 'AI 能力接入、Agent 编排与工具封装、RAG 检索增强、移动作业与数据看板',
       },
     ],
   },
@@ -175,11 +177,6 @@ export const skillTiers: SkillTier[] = [
         items: ['Webpack', 'react-window / react-virtualized'],
         usage: '构建配置与长列表虚拟滚动',
       },
-      {
-        name: '服务端',
-        items: ['Node.js（BFF / 接口层）', 'Express / Koa'],
-        usage: '接口层与联调，复杂服务端逻辑仍以 Java 为主',
-      },
     ],
   },
   {
@@ -189,9 +186,9 @@ export const skillTiers: SkillTier[] = [
     note: '以下方向处于学习、练习或方案设计阶段，不作为已交付项目经验展示。',
     groups: [
       {
-        name: 'AI 应用',
-        items: ['Agent', 'MCP'],
-        usage: '工具调用与协议实验',
+        name: 'AI 工程化',
+        items: ['通用 Agent 编排', '工具调用评测'],
+        usage: '中台之外的编排与评测实验',
       },
       {
         name: '工业软件',
@@ -234,13 +231,13 @@ export const explorations: Exploration[] = [
   },
   {
     id: 'agent',
-    statusKey: 'learning',
-    status: '学习中',
-    title: 'Agent / MCP 与企业 AI 工程化',
+    statusKey: 'experimenting',
+    status: '实验中',
+    title: 'Agent / MCP 的通用化探索',
     summary:
-      '探索大模型工具调用、任务编排与 MCP 协议，关注企业 AI 应用中的上下文管理、权限与可追溯性。',
-    plans: ['工具调用与任务编排', '知识库检索的引用追踪', 'MCP 协议与外部工具接入'],
-    boundary: '关注与实验阶段，尚无生产项目。',
+      '在 AI 中台的 Agent 编排与 MCP 工具层基础上，继续探索通用任务编排、工具协议接入与调用可追溯性。',
+    plans: ['多工具任务编排与失败重试', 'MCP 工具接入与权限边界', '调用链路的可追溯与评测'],
+    boundary: '中台内的 Agent 编排与 MCP 工具层已在项目中落地；面向通用场景的编排与评测仍在实验，不作为独立交付项目展示。',
   },
 ];
 
@@ -250,7 +247,7 @@ export const industry = {
   tags: ['物流运输', '仓储作业', '物资管理', '审批流程', '现场作业', '数据看板'],
   stats: [
     { value: '近 4 年', label: 'ToB 企业级软件研发' },
-    { value: '6 个', label: '企业级项目（已脱敏）' },
+    { value: '7 个', label: '企业级项目（已脱敏）' },
     { value: '3 类', label: '物流 / 仓储 / 物资场景' },
   ],
   evidence: [
@@ -270,7 +267,7 @@ export const industry = {
     },
     {
       title: '企业级平台建设',
-      scenario: '内容中台、低代码、组件库与 AI 中台',
+      scenario: '内容中台、低代码、组件库、BFF 网关与 AI 中台',
       response: '多产品线复用、统一协议与工程化交付',
       href: '/#projects',
       linkLabel: '浏览全部案例',
@@ -288,7 +285,7 @@ export const industry = {
 
 export const careerDirection = {
   statement:
-    '从企业级业务系统与工业互联网出发，把前端、Java 后端与部署链路打通，同时持续探索企业 AI 与工业智能化落地；希望成长为能独立完成系统设计、接口开发与交付的工程师，逐步走向工业 AI 与 FDE。',
+    '从企业级业务系统与工业互联网出发，把前端、Node.js BFF、Java 后端与部署链路打通，同时持续探索企业 AI 与工业智能化落地；希望成长为能独立完成系统设计、接口开发与交付的工程师，逐步走向工业 AI 与 FDE。',
   fdeNote:
     'FDE（Forward Deployed Engineer）是职业发展方向，不是当前职位。以上区分已有项目证据、正在学习与未来目标，不把学习内容写成生产经验。',
   vertical: [
@@ -298,11 +295,12 @@ export const careerDirection = {
   ],
   horizontal: [
     { name: 'Java 后端与全栈', status: '项目中使用', statusKey: 'practice' },
+    { name: 'Node.js BFF 聚合层', status: '项目中使用', statusKey: 'practice' },
     { name: '企业 AI 应用 · LLM / SSE', status: '项目中使用', statusKey: 'practice' },
     { name: 'RAG 检索增强与降级', status: '项目中实践', statusKey: 'practice' },
+    { name: 'Agent / MCP', status: '项目中使用', statusKey: 'practice' },
     { name: 'Redis / RabbitMQ / 认证授权', status: '项目中使用', statusKey: 'practice' },
     { name: 'Docker 与容器化部署', status: '项目中使用', statusKey: 'practice' },
-    { name: 'Agent / MCP', status: '学习中', statusKey: 'learning' },
     { name: '工业设备数据接入', status: '学习中', statusKey: 'learning' },
     { name: '工业 AI 与 FDE', status: '学习中', statusKey: 'learning' },
     { name: '客户需求与方案设计', status: '项目中实践', statusKey: 'practice' },
@@ -319,6 +317,7 @@ export const careerDirection = {
         '认证与权限：Spring Security + JWT、RBAC 与方法级鉴权',
         '云原生交付：Docker 多阶段构建、Nginx 与多环境部署',
         'AI 能力接入：模型 API、SSE 流式输出、RAG 检索增强与上下文管理',
+        'Agent / MCP：ReAct 编排、MCP 工具封装与错误回传',
       ],
     },
     {
@@ -326,7 +325,7 @@ export const careerDirection = {
       label: '正在学习与实践',
       tone: 'learning',
       items: [
-        'Agent / MCP：工具调用与协议实验',
+        '通用 Agent 编排与工具调用评测：中台之外的实验',
         '工业通信：Modbus TCP / OPC UA 基础与设备数据模拟',
         '工业 AI 设备运维助手：方案设计阶段，尚无公开代码',
         'FDE 所需能力：客户现场问题拆解、方案设计与私有化交付',

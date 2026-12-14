@@ -1,6 +1,6 @@
 ---
 name: "AUI Enterprise Component Library"
-period: "Apr 2025 — Aug 2025"
+period: "Jun 2024 — Oct 2024"
 role: "Component library lead"
 audience: "Front-end teams across 10+ internal product lines"
 summary: "A Vue 3 component library shared by 10+ product lines, from the Monorepo engineering system to a testing and documentation ecosystem for 50+ components."
@@ -76,5 +76,5 @@ media:
   - "Core component examples and API tables"
   - "Vitest test report"
   - "Monorepo directory structure diagram"
-order: 4
+order: 7
 ---
